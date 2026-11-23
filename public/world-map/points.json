@@ -333,6 +333,15 @@
     { "type": "osrs/farming-patch", "x": 2293, "y": 1373 },
     { "type": "osrs/farming-patch", "x": 1594, "y": 1634 },
     { "type": "osrs/farming-patch", "x": 1027, "y": 1505 },
-    { "type": "osrs/farming-patch", "x": 757, "y": 1799 }
+    { "type": "osrs/farming-patch", "x": 757, "y": 1799 },
+    { "type": "osrs/altar", "x": 2845, "y": 8525 },
+    { "type": "osrs/altar", "x": 2689, "y": 8693 },
+    { "type": "osrs/altar", "x": 2494, "y": 8594 },
+    { "type": "osrs/altar", "x": 2638, "y": 8387 },
+    { "type": "osrs/agility-shortcut", "x": 2647, "y": 8663 },
+    { "type": "osrs/agility-shortcut", "x": 2767, "y": 8600 },
+    { "type": "osrs/map-link", "x": 2671, "y": 8567 },
+    { "type": "osrs/dungeon", "x": 1204, "y": 1307 },
+    { "type": "osrs/agility-shortcut", "x": 2788, "y": 8669 }
 ]
 

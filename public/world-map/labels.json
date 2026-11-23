@@ -823,6 +823,34 @@
     { "text": "Sundering Rift", "x": 4393, "y": 10118, "size": 12, "align": "center" },
     { "text": "Crownrock Vaults", "x": 5479, "y": 9938, "size": 12, "align": "center" },
     { "text": "Tutorial Island - Mine & Combat Instruct", "x": 1741, "y": 10652, "size": 10, "align": "center" },
-    { "text": "Idler's Yard", "x": 2356, "y": 1463, "size": 10, "align": "center" }
+    { "text": "Idler's Yard", "x": 2356, "y": 1463, "size": 10, "align": "center" },
+    {
+        "text": "Bandos's\nStronghold",
+        "x": 2521,
+        "y": 8471,
+        "size": 12,
+        "align": "center"
+    },
+    {
+        "text": "Zamorak's\nFortress",
+        "x": 2752,
+        "y": 8414,
+        "size": 12,
+        "align": "center"
+    },
+    {
+        "text": "Armadyl's\nEyrie",
+        "x": 2536,
+        "y": 8663,
+        "size": 12,
+        "align": "center"
+    },
+    {
+        "text": "Saradomin's\nEncampment",
+        "x": 2731,
+        "y": 8696,
+        "size": 12,
+        "align": "center"
+    }
 ]
 
