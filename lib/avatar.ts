@@ -1,24 +1,14 @@
-// draws RuneScape Classic player avatars in the browser by stacking the
-// client's entity sprites, the same way the game does. this is a port of
-// 2003scape/rsc-sprite-generator that uses the DOM canvas instead of
-// node-canvas, so the website needs no native dependency and no build step.
-//
-// the sprites and definitions under /res/avatar come from that project and
-// are AGPL-3.0+ (see /res/avatar/LICENSE)
-
 const RES_PATH = '/res/avatar'
 
 const AVATAR_WIDTH = 86
 const AVATAR_HEIGHT = 115
-
-/**
- * the sprite values the game stores are 1-based, with 0 meaning "nothing
- * in this slot"
- */
 const DEFAULTS = {
   angle: 1,
   headSprite: 1,
   bodySprite: 2,
+  legsSprite: 3,
+  handsSprite: 0,
+  feetSprite: 0,
   hairColour: 2,
   topColour: 8,
   trouserColour: 14,
@@ -27,10 +17,8 @@ const DEFAULTS = {
   scale: 1,
 }
 
-/** the legs every character is drawn with, under whatever they wear */
 const LEGS_ANIMATION = 3
 
-/** character colours the client defines as 32-bit rgb integers */
 const SKIN_COLOURS = [0xecded0, 0xccb366, 0xb38c40, 0x997326, 0x906020]
 
 const HAIR_COLOURS = [
@@ -44,11 +32,6 @@ const TOP_COLOURS = [
   0xffffff,
 ]
 
-/**
- * which part of the character each wieldable `position` draws. gloves
- * (position 10) are left out because the game never draws them on the
- * character
- */
 const SLOT_NAMES: Record<number, string> = {
   0: 'head',
   1: 'body',
@@ -63,48 +46,32 @@ const SLOT_NAMES: Record<number, string> = {
   11: 'cape',
 }
 
-/**
- * the order the parts stack in, which depends on which way the character
- * is facing
- */
 const SPRITE_ORDER = {
   FRONT: [
     'cape', 'legs', 'skirt', 'body', 'neck', 'head', 'med', 'chain',
-    'left', 'right', 'boots',
+    'hands', 'left', 'right', 'boots',
   ],
   BACK: [
     'left', 'right', 'legs', 'skirt', 'body', 'neck', 'head', 'med',
-    'chain', 'cape', 'boots',
+    'chain', 'hands', 'cape', 'boots',
   ],
   COMBAT: [
     'cape', 'legs', 'skirt', 'body', 'neck', 'head', 'med', 'chain',
-    'boots', 'left', 'right',
+    'boots', 'hands', 'left', 'right',
   ],
 }
 
-/**
- * overlay values at or below this are the markers the client uses for the
- * parts it recolours itself (hair, top, legs), not real colours
- */
 const MAX_OVERLAY_MARKER = 5
 
-/** the female platebody sprite, which needs the skin showing through */
 const FEMALE_PLATEBODY_SPRITE = 486
 
-/**
- * angles 0-7 face the camera, 8-14 face away, and 15+ are the combat
- * stances, which stack the weapon differently
- */
 const BACK_ANGLE = 8
 const COMBAT_ANGLE = 15
 
 interface Animation {
   sprite: number
   overlay: number
-  /**
-   * set on equipment that shows skin, as the Ironman platebody's bare arms
-   * do (rsc-client/scripts/export-avatar-sprites.js)
-   */
+  gameId?: number
   skin?: boolean
 }
 
@@ -120,6 +87,7 @@ interface Wieldable {
 
 interface Definitions {
   animations: Animation[]
+  byGameId: Map<number, Animation>
   shifts: Record<string, Shift>
   wieldable: Record<string, Wieldable>
 }
@@ -127,6 +95,7 @@ interface Definitions {
 interface Slot {
   animation: number
   colour?: number
+  byGameId?: boolean
 }
 
 interface DrawnPart {
@@ -140,10 +109,12 @@ interface RGB {
   b: number
 }
 
-/** the appearance fields the data server stores for a player. */
 export interface PlayerAppearance {
   headSprite: number
   bodySprite: number
+  legsSprite?: number
+  handsSprite?: number
+  feetSprite?: number
   hairColour: number
   topColour: number
   trouserColour: number
@@ -152,9 +123,7 @@ export interface PlayerAppearance {
 }
 
 interface PlayerOptions extends Partial<PlayerAppearance> {
-  /** 0-7 facing the camera, 8-14 facing away, 15-16 combat stances. */
   angle?: number
-  /** whole-number multiplier the finished avatar is drawn at. */
   scale?: number
 }
 
@@ -189,15 +158,19 @@ async function loadDefinitions(): Promise<Definitions> {
     }),
   )
 
-  definitions = { animations, shifts, wieldable }
+  const byGameId = new Map<number, Animation>()
+
+  for (const animation of animations as Animation[]) {
+    if (animation.gameId) {
+      byGameId.set(animation.gameId, animation)
+    }
+  }
+
+  definitions = { animations, byGameId, shifts, wieldable }
 
   return definitions
 }
 
-/**
- * resolves to null rather than throwing for the sprite ids that have no
- * image: a missing part shouldn't cost us the whole avatar
- */
 function fetchSprite(id: number): Promise<HTMLImageElement | null> {
   const cached = spriteCache.get(id)
 
@@ -226,10 +199,6 @@ function splitColour(colour: number): RGB {
   }
 }
 
-/**
- * the client stores each recolourable part in greyscale, with the skin in
- * pure red, and multiplies those pixels by the colour the player picked
- */
 function colourizeSprite(
   sprite: CanvasImageSource,
   width: number,
@@ -259,9 +228,6 @@ function colourizeSprite(
       data[i + 2] = (b * skinRGB.b) >> 8
     }
 
-    // a white pixel is both pure red and greyscale, so it matches both
-    // passes and the overlay is the one that sticks -- which is what turns
-    // the white in the head sprites into hair
     if (overlayRGB && r === g && g === b) {
       data[i] = (r * overlayRGB.r) >> 8
       data[i + 1] = (g * overlayRGB.g) >> 8
@@ -274,22 +240,22 @@ function colourizeSprite(
   return canvas
 }
 
-/**
- * the animation slots to draw, keyed by part name, taken from the
- * character's own sprites and everything they have equipped over them
- */
 function getSlots(
   player: Character,
   wieldable: Record<string, Wieldable>,
 ): Record<string, Slot> {
   const slots: Record<string, Slot> = {}
+  let wearingGloves = false
 
   for (const id of player.wielding) {
     const wield = wieldable[id]
 
-    // an animation of 0 is an equipable item with nothing to draw
     if (!wield || !wield.animation) {
       continue
+    }
+
+    if (wield.position === 10) {
+      wearingGloves = true
     }
 
     const name = SLOT_NAMES[wield.position]
@@ -299,12 +265,11 @@ function getSlots(
     }
   }
 
-  // the character's own head, top and legs only show where there is no
-  // equipment covering them
   if (!slots.head) {
     slots.head = {
       animation: player.headSprite,
       colour: HAIR_COLOURS[player.hairColour],
+      byGameId: true,
     }
   }
 
@@ -312,13 +277,29 @@ function getSlots(
     slots.body = {
       animation: player.bodySprite,
       colour: TOP_COLOURS[player.topColour],
+      byGameId: true,
     }
   }
 
   if (!slots.legs) {
     slots.legs = {
-      animation: LEGS_ANIMATION,
+      animation: player.legsSprite || LEGS_ANIMATION,
       colour: TOP_COLOURS[player.trouserColour],
+      byGameId: true,
+    }
+  }
+
+  if (!slots.hands && !wearingGloves && player.handsSprite > 0) {
+    slots.hands = {
+      animation: player.handsSprite,
+      byGameId: true,
+    }
+  }
+
+  if (!slots.boots && player.feetSprite > 0) {
+    slots.boots = {
+      animation: player.feetSprite,
+      byGameId: true,
     }
   }
 
@@ -328,9 +309,11 @@ function getSlots(
 async function drawSlot(
   slot: Slot,
   player: Character,
-  { animations, shifts }: Definitions,
+  { animations, byGameId, shifts }: Definitions,
 ): Promise<DrawnPart | null> {
-  const animation = animations[slot.animation - 1]
+  const animation = slot.byGameId
+    ? byGameId.get(slot.animation) || animations[slot.animation - 1]
+    : animations[slot.animation - 1]
 
   if (!animation) {
     return null
@@ -353,20 +336,13 @@ async function drawSlot(
     image = colourizeSprite(image, sprite.width, sprite.height, animation.overlay, null)
   }
 
-  if (animation.sprite === FEMALE_PLATEBODY_SPRITE || animation.skin) {
+  if (!slot.colour && (animation.sprite === FEMALE_PLATEBODY_SPRITE || animation.skin)) {
     image = colourizeSprite(image, sprite.width, sprite.height, null, skin)
   }
 
   return { image, shift: shifts[spriteID] || { x: 0, y: 0 } }
 }
 
-/**
- * the parts are drawn where the game puts them, in a frame that leaves room on
- * one side for a weapon the player may not be holding, so the figure ends up
- * off-centre in the canvas. the website only ever shows the figure on its own,
- * so the finished canvas is trimmed to the pixels actually drawn and centred,
- * which is what puts the character in the middle of its box
- */
 function centreContent(composite: HTMLCanvasElement): HTMLCanvasElement {
   const context = composite.getContext('2d')!
 
@@ -390,8 +366,6 @@ function centreContent(composite: HTMLCanvasElement): HTMLCanvasElement {
     }
   }
 
-  // nothing was drawn: an appearance whose sprites all failed to load, which
-  // leaves the empty canvas for the component to show its message over
   if (maxX < 0) {
     return composite
   }
@@ -417,7 +391,6 @@ function centreContent(composite: HTMLCanvasElement): HTMLCanvasElement {
   return centred
 }
 
-/** draws a player avatar and resolves to a canvas of it */
 async function player(options: PlayerOptions): Promise<HTMLCanvasElement> {
   const loaded = await loadDefinitions()
 
@@ -465,8 +438,6 @@ async function player(options: PlayerOptions): Promise<HTMLCanvasElement> {
     return centred
   }
 
-  // scale after compositing, with smoothing off, so the sprites stay
-  // the hard-edged pixels they were drawn as
   const scaled = makeCanvas(AVATAR_WIDTH * scale, AVATAR_HEIGHT * scale)
   const scaledContext = scaled.getContext('2d')!
 
