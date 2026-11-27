@@ -48,17 +48,130 @@ export const areaLabels: Record<RoadmapArea, string> = {
 export const roadmapItems: RoadmapItem[] = [
   // DEVELOPMENT (World 4)
   {
-    id: "farming",
-    title: "Farming",
+    id: "godwarsdungeon",
+    title: "God Wars Dungeon",
     stage: "dev",
     area: "gameplay",
-    summary: "Allotment, flower and herb patches.",
+    summary:
+      "Old school's God Wars Dungeon under White Wolf Mountain: four factions, their generals and the kill counts that open each lair.",
     highlights: [
-      "25 crops, from potatoes to snape grass, marigolds to white lilies, guam to torstol",
-      "Disease, compost and watering, with crops growing while you are logged out",
-      "Tool leprechauns at every site, and Master Farmers to pickpocket for seeds",
+      "General Graardor, Kree'arra, Commander Zilyana and K'ril Tsutsaroth, each with their bodyguards and mechanics",
+      "Faction areas with their own ways in, a kill count box and altars that recharge prayer",
+      "Armadyl, Bandos and Saradomin gear, godswords and the rest of the loot table",
+      "Shown on the world map's dungeons view",
     ],
-    remaining: ["Fruit trees, hops and the rest of the patches"],
+    remaining: [
+      "Multi-combat in the boss rooms, Nex and the Ancient Prison, Ecumenical keys and instanced rooms",
+    ],
+  },
+  {
+    id: "kbd-lair",
+    title: "King Black Dragon's new lair",
+    stage: "dev",
+    area: "world",
+    summary:
+      "The King Black Dragon moves into old school's lava-lit lair, drawn from its three-headed model.",
+  },
+  {
+    id: "special-attacks",
+    title: "Special attacks",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "A special attack bar in the combat tab, with old school's animations and effects for the weapons that have one.",
+    highlights: [
+      "Dragon sword, battleaxe, pickaxe and axe, Excalibur, magic bows, Armadyl crossbow and godswords",
+    ],
+  },
+  {
+    id: "rooftop-agility",
+    title: "Rooftop agility and the Agility Guild",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "City rooftop courses from Lumbridge (level 1) to Solmara (95+), with Footless symbols as rewards.",
+    highlights: [
+      "Lumbridge rooftop course: 12 obstacles across the town's roofs, in classic and HD",
+      "Grace sells the six-piece Footless outfit, with dyes unlocked by the harder courses",
+      "The Footless Spire guild in Solmara: courier dispatches, the High Skywalk and timed Spire Trials",
+    ],
+    remaining: ["The remaining 11 city courses"],
+  },
+  {
+    id: "diaries-expansion",
+    title: "Achievement diaries: Kandarin, Solmara and contracts",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "Two more regions, gear from every tier, the Achievement diary cape, and daily and weekly contracts.",
+    highlights: [
+      "Kandarin (Wedge, Seers' Village) and Solmara (Herald Lyra)",
+      "Wearable rewards per region, an experience lamp and 2 bank slots per tier",
+      "A redesigned diary window with Regions, Contracts and Perks & Powers",
+    ],
+  },
+  {
+    id: "collection-log-rewards",
+    title: "Collection log rewards",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "The Collector in Varrock Museum rewards finished pages, with ranks from Bronze to Gilded and titles to wear.",
+    highlights: [
+      "Claim buttons in the log, world announcements and page seals for boosters or bonus experience",
+      "Ranks give the Collection log book, Staff of collection, bank space and the Collector cape",
+      "Ranks, titles and first completions on the hiscores' Collection log tab",
+    ],
+  },
+  {
+    id: "world-select",
+    title: "World select",
+    stage: "dev",
+    area: "client",
+    summary:
+      "A full world list on the login screen: sortable columns, favourites, player counts and friends on each world.",
+  },
+  {
+    id: "makeovers",
+    title: "Thessalia's makeovers",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "Thessalia in Varrock changes hair, beards, clothes and colours in one window, paid only for what changes.",
+  },
+  {
+    id: "yell-news",
+    title: "Yell and world news",
+    stage: "dev",
+    area: "community",
+    summary:
+      "::yell talks to the whole world, and news lines announce big drops, 99s and finished collection logs.",
+  },
+  {
+    id: "interface-dev",
+    title: "Drop tables, smithing window and one font",
+    stage: "dev",
+    area: "client",
+    summary: "Smaller interface additions on their way to beta.",
+    highlights: [
+      "Drop table viewer from Examine or ::drops",
+      "Old school's smithing window at anvils",
+      "Server and player info page in the quests tab",
+      "All in-game text in the chat box's font",
+    ],
+  },
+  {
+    id: "bard",
+    title: "Skill: Bard",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "Craft and tune medieval instruments, play for regional Bardic Influence, battle in turn-based duels and perform to the music synth.",
+    highlights: [
+    ],
+    remaining: [
+      "Instruments, tuning, Playing, Bardic Influence, Bard Battles and Performing",
+    ],
   },
   {
     id: "construction",
@@ -66,43 +179,20 @@ export const roadmapItems: RoadmapItem[] = [
     stage: "dev",
     area: "gameplay",
     summary:
-      "Buy a house, build its rooms and furnish them, and show your house to other players.",
+      "Own plots in real-world wards, build and furnish structures in place, and open them to other players.",
     highlights: [
-      "Estate agent in Varrock to buy a house",
-      "Yanille, Rimmington and Brimhaven portals",
-      "Basic construction system",
+      "Sawmill operator, builders’ merchant, stonemason and build menu foundation",
+      "Early instanced house retired ahead of the real-world wards rework",
     ],
-    remaining: ["Lots"],
+    remaining: ["Real-world housing wards, plots, rooms and furniture"],
   },
   {
-    id: "collection-log",
-    title: "Collection log",
-    stage: "dev",
-    area: "client",
-    summary:
-      "Every collectible item you have received, and where it came from, shown over the game without stopping play.",
-  },
-  {
-    id: "hiscore-records",
-    title: "Hiscore records and collection log leaderboard",
-    stage: "dev",
-    area: "community",
-    summary:
-      "Two hiscore tabs: who reached 99 and 200 million experience in each skill, and who has completed the most of the collection log.",
-  },
-  {
-    id: "skill-capes",
-    title: "Capes of accomplishment",
+    id: "horse-riding",
+    title: "Riding",
     stage: "dev",
     area: "gameplay",
-    summary: "Skill, achievement, quest, maxing and completionist capes.",
-    image: {
-      src: "/roadmap/skill-capes.png",
-      alt: "Skill capes",
-      width: 250,
-      height: 250,
-    },
-    remaining: ["Integrating their respective stats, emotes and NPCs"],
+    summary:
+      "Mount and ride horses across the world. Currently in very early-stage.",
   },
   {
     id: "wiki",
@@ -118,10 +208,241 @@ export const roadmapItems: RoadmapItem[] = [
     stage: "dev",
     area: "client",
     summary:
-      "A reimagining of the world map with modernised environments, rebuilt cities and redesigned regions. The goal is to preserve the spirit of RSC while delivering a world that feels closer to OSRS in scale, detail and atmosphere.",
+      "A reimagining of the world map with modernised environments, rebuilt cities and redesigned regions to deliver a world closer to OSRS in scale, detail and atmosphere.",
+    highlights: [
+      "Tutorial Island, Barbarian Village, Kharidian Desert terrain and Solmara’s ground already in beta",
+    ],
+    remaining: [
+      "Populating Solmara’s cities, scenery, NPCs and dungeons, plus remaining classic town reworks",
+    ],
   },
 
   // BETA (World 3)
+  {
+    id: "farming",
+    title: "Skill: Farming",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Allotment, flower, herb, bush, tree, fruit tree and hops patches across Falador, Catherby, Ardougne, Varrock and Solmara.",
+    highlights: [
+      "45+ crops with Old School patch models, stone borders, real soil and work animations",
+      "Saplings in plant pots, scarecrows, disease, compost and offline growth",
+      "Tool leprechauns at every site for tool storage and noted harvests, plus Master Farmers for seeds",
+    ],
+  },
+  {
+    id: "runecraft",
+    title: "Skill: Runecraft",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Mine rune and pure essence, craft runes at elemental and catalytic altars, or brave the Abyss and Ourania.",
+    highlights: [
+      "10 altar ruins plus Death altar via the Abyss, with talismans, tiaras and Entrana transit",
+      "Combination runes with the binding necklace, 4 essence pouches and the Ourania altar",
+      "Old School’s essence mine, Abyss and Ourania layouts with the bind glow animation",
+    ],
+  },
+  {
+    id: "run-energy",
+    title: "Run energy",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Fatigue and sleeping are gone from every world, replaced by Old School’s run energy and sprint toggle.",
+    highlights: [
+      "Run orb by the minimap, moving two tiles a tick and recovering faster with Agility",
+      "Old School’s run animation in classic and HD graphics, plus Status Bars and diary perk integration",
+    ],
+  },
+  {
+    id: "idlers-yard",
+    title: "Idler’s Yard (AFK Zone)",
+    stage: "beta",
+    area: "world",
+    summary:
+      "A walled district east of Varrock where vote tokens buy continuous, supply-free training across 14 skills.",
+    highlights: [
+      "14 training spots with custom Old School animations and frame-synced sounds",
+      "AFK Master selling up to 24 hours of training time for vote tokens (6 hours per token)",
+      "Earn AFK tokens for untradeable Idler’s and Daydreamer’s outfits",
+    ],
+  },
+  {
+    id: "tutorial-island",
+    title: "Tutorial Island and character creator",
+    stage: "beta",
+    area: "world",
+    summary:
+      "Old School’s Tutorial Island rebuilt south of the Wizards’ Tower, opening with a 3D character designer.",
+    highlights: [
+      "Nine instructors teaching every starting skill with Old School chatheads and click-to-continue dialogue",
+      "Skip option for veterans, plus choice of Lumbridge or Varrock east docks at departure",
+    ],
+  },
+  {
+    id: "game-modes",
+    title: "Game modes: tiers and paths",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Pick an experience tier (Normal, Hard, Extreme or Realism) and a path perk (Gatherer, Artisan, Skiller or Noble).",
+    highlights: [
+      "Tier and path icons before names in chat, with a Game Modes plugin to customise display",
+      "Secondary Gielinor Guide in Lumbridge to step to faster tiers or switch paths",
+    ],
+    remaining: ["Gladiator, Templar and Shaman combat paths"],
+  },
+  {
+    id: "skill-capes",
+    title: "Capes of accomplishment",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Skill, achievement, quest, music, maxing and completionist capes.",
+    image: {
+      src: "/roadmap/skill-capes.png",
+      alt: "Skill capes",
+      width: 250,
+      height: 250,
+    },
+    highlights: [
+      "Capes for all current skills plus Farming, Runecraft, Hunter, Slayer and Exploration",
+      "Max, imbued god, Fire, Infernal and glowing Completionist variants",
+    ],
+    remaining: ["Ways to earn non-skill capes and skill cape emotes"],
+  },
+  {
+    id: "wieldable-tools",
+    title: "Wieldable skilling tools and dragon tier",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Equip axes and pickaxes in the right hand, including the Old School dragon axe and dragon pickaxe.",
+    highlights: [
+      "Pickaxes from bronze to dragon with Old School hip-sheathed wield models",
+      "Distinct dragon axe (separate from the dragon battleaxe) with walk-cycle swing animation",
+    ],
+  },
+  {
+    id: "new-equipment",
+    title: "Bandos, Rime and Cinder equipment",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Three new armour sets along with Cinderfang, the Solari spear, the Etherium longsword, the Wyvern Shield and the Winter Vanguard Pallium.",
+    remaining: [
+      "Not yet obtainable from drops or shops; names, looks and stats subject to change",
+    ],
+  },
+  {
+    id: "well-of-goodwill",
+    title: "Well of Goodwill",
+    stage: "beta",
+    area: "world",
+    summary:
+      "Donate coins or items to the world’s well; every 50M activates an hour of 1.5x XP and 2% better drop rates.",
+    highlights: [
+      "World-wide announcements, donation progress window and Highest Donations leaderboard",
+    ],
+    remaining: ["5% pet chance boost"],
+  },
+  {
+    id: "voting",
+    title: "Voting rewards",
+    stage: "beta",
+    area: "community",
+    summary:
+      "Vote on the RSC Server List once every 24 hours to claim 250,000 coins and a tradeable Vote token in game.",
+    highlights: [
+      "::vote opens the ballot with your name filled in; ::claim collects waiting rewards on any world",
+      "Voting panel on the account page and Votes card on hiscores profiles",
+    ],
+  },
+  {
+    id: "polling",
+    title: "Polling system",
+    stage: "beta",
+    area: "community",
+    summary:
+      "Poll booths in bank cities open an in-game ballot for staff-authored polls, with a 70% pass threshold.",
+    highlights: [
+      "One ballot per account (up to three per IP) for characters with 5 hours played and 100 total level",
+      "Hidden results until poll close, login reminders and Town Crier announcements",
+    ],
+  },
+  {
+    id: "collection-log",
+    title: "Collection log",
+    stage: "beta",
+    area: "client",
+    summary:
+      "Every collectible item you have received, and where it came from, shown over the game without stopping play.",
+    highlights: [
+      "27 sources so far across monsters and skilling, with counts and first-drop dates",
+    ],
+    remaining: [
+      "Quests and Other categories, plus planned expansion to per-item tracking, kill counts and ranks",
+    ],
+  },
+  {
+    id: "hiscore-records",
+    title: "Hiscore records and collection log leaderboard",
+    stage: "beta",
+    area: "community",
+    summary:
+      "Two hiscore tabs: who reached 99 and 200 million experience in each skill, and who has completed the most of the collection log.",
+    highlights: [
+      "Separate World 1 and World 2 rankings, game-mode filters and per-player cards",
+    ],
+  },
+  {
+    id: "music-system",
+    title: "Music player and title theme",
+    stage: "beta",
+    area: "client",
+    summary:
+      "876 Old School tracks synthesised in the browser, unlocked by exploring towns and dungeons, plus a looping login title theme.",
+    highlights: [
+      "Area, Shuffle and Single playback modes with persistent volume and unlock hints",
+    ],
+  },
+  {
+    id: "skill-guides-shop",
+    title: "Skill guides, Old School shop and stretched mode",
+    stage: "beta",
+    area: "client",
+    summary:
+      "Click any skill to open its unlock guide in Oldschool, Modern or Codex style, alongside an Old School shop window and stretched UI scaling.",
+    highlights: [
+      "Relics of Return plugin with Skill Guide, Shop and redrawn Skill Icons options",
+      "Stretched mode (125%, 150%, 200%) for resizable desktop layouts",
+    ],
+  },
+  {
+    id: "mobile-overhaul",
+    title: "Mobile and tablet overhaul",
+    stage: "beta",
+    area: "client",
+    summary:
+      "An Old School-styled mobile interface with Portrait 2 as default, see-through landscape chat and tablet resizable support.",
+    highlights: [
+      "Curved minimap orbs, globe world map, WIKI button, battery and signal indicators",
+      "Touch-tuned scrolling, keyboard handling and automatic orientation switching",
+    ],
+  },
+  {
+    id: "solmara-desert",
+    title: "Solmara continent and Kharidian Desert",
+    stage: "beta",
+    area: "world",
+    summary:
+      "A new eastern continent across the sea with 104 mapped locations and a ship from Varrock east pier to Thorndale, plus a redrawn Kharidian Desert.",
+    remaining: [
+      "Solmara scenery, NPCs, shops and dungeons are still being populated",
+    ],
+  },
   {
     id: "evil-tree",
     title: "Global activity – Evil tree",
@@ -155,9 +476,7 @@ export const roadmapItems: RoadmapItem[] = [
       "Seven rarities, grades S to E, foils and a god pack in every thousand packs",
       "A panel for the collection, the shop and trades of up to 100 cards",
     ],
-    remaining: [
-      "Cards are for fun: they have no value in or out of the game",
-    ],
+    remaining: ["Cards are for fun: they have no value in or out of the game"],
   },
   {
     id: "bank-rework",
@@ -165,7 +484,7 @@ export const roadmapItems: RoadmapItem[] = [
     stage: "beta",
     area: "client",
     summary:
-      "The bank rebuilt to Old School’s shape: tabs, a scrolling grid, withdrawals as notes and placeholders.",
+      "The bank rebuilt to Old School’s shape: tabs, a scrolling grid, withdrawals as notes, placeholders and expanded capacity.",
     image: {
       src: "/roadmap/bank-tabs.png",
       alt: "Bank tabs",
@@ -174,6 +493,7 @@ export const roadmapItems: RoadmapItem[] = [
     },
     highlights: [
       "All first, then up to nine tabs of your own, each shown by its first item",
+      "Up to 1,800 bank slots (192 base slots plus expandable capacity)",
       "Withdraw as notes: 892 note twins, a stack to a slot and no size limit",
       "Placeholders keep an emptied item’s slot, and the padlock clears them",
       "A bank on Lumbridge Castle’s upper floor and a deposit box on the Karamja dock",
@@ -237,10 +557,11 @@ export const roadmapItems: RoadmapItem[] = [
       width: 250,
       height: 250,
     },
-    highlights: ["Woodcutting, Mining, Firemaking, Fishing and Cooking"],
+    highlights: [
+      "Woodcutting, Mining, Firemaking, Fishing, Cooking, Farming, Runecraft and Idler’s Yard skilling spots",
+    ],
     remaining: [
       "Thieving",
-      "Runecraft",
       "Hunter",
       "Construction",
       "Fletching",
@@ -250,7 +571,6 @@ export const roadmapItems: RoadmapItem[] = [
       "Crafting",
       "Smithing",
       "A few Magic spells, e.g. High level alchemy",
-      "Farming",
       "Slayer",
     ],
   },
@@ -320,7 +640,7 @@ export const roadmapItems: RoadmapItem[] = [
       "Prayers five across, with Old School’s glow and greyed pictures, and a Filters button",
       "48 spells, seven across, with the runes you have against the runes a spell needs",
       "XP drops in three positions and three sizes, an eight-colour palette, counters and a progress bar",
-      "A switch for every skill under XP drops, Construction included",
+      "A switch for every skill under XP drops, Construction, Farming and Runecraft included",
       "Items in the inventory can be dragged about to rearrange them",
     ],
   },
@@ -330,7 +650,7 @@ export const roadmapItems: RoadmapItem[] = [
     stage: "beta",
     area: "client",
     summary:
-      "A RuneLite-style plugin system, with nine plugins and a Discord card that shows what you are doing.",
+      "A RuneLite-style plugin system with Discord Rich Presence showing what you are doing.",
     image: {
       src: "/roadmap/discord-rich-presence.png",
       alt: "Plugins and Discord Rich Presence",
@@ -338,8 +658,8 @@ export const roadmapItems: RoadmapItem[] = [
       height: 250,
     },
     highlights: [
-      "Storage Interactions, Expanded Bank, Option Hotkeys and Travel Maps",
-      "Status Bars, Resource Packs and Interface Layout, with an editor and Compact Orbs presets",
+      "Storage Interactions, Expanded Bank, Option Hotkeys, Travel Maps and Relics of Return",
+      "Status Bars, Resource Packs, Game Modes and Interface Layout with Compact Orbs presets",
       "Discord Rich Presence that never names the Wilderness",
       "TCG: panel, pack opening and your cards",
     ],
@@ -351,10 +671,10 @@ export const roadmapItems: RoadmapItem[] = [
     area: "world",
     summary: "Things the world was missing, or that needed an update.",
     highlights: [
-      "Bank booths and deposit boxes",
-      "Portraits and poll booths",
+      "Barbarian Village rebuilt from Old School, plus Old School ore rocks and animated scenery",
+      "Bank booths, deposit boxes, portraits, poll booths and the in-game Newsletter stand",
       "Evergreen, oak, willow, maple, yew and magic trees",
-      "Welcome screen with the message of the week",
+      "Frameless login screen and Old School welcome screen with the message of the week",
     ],
   },
   {
@@ -401,11 +721,15 @@ export const roadmapItems: RoadmapItem[] = [
   },
   {
     id: "npc-improvements",
-    title: "NPC multi-chat and pass-through",
+    title: "NPC improvements and baked models",
     stage: "beta",
     area: "gameplay",
     summary:
-      "NPCs can converse with several players at once and no longer trap players in tight corridors.",
+      "NPCs converse with several players at once, pass through tight corridors, face their placed direction and render with RSC-matched lighting.",
+    highlights: [
+      "Baked Old School NPCs walk with alternating legs and can toggle 3D rendering in HD",
+      "Click-to-continue NPC dialogue in modern layouts",
+    ],
   },
   {
     id: "account-page",
@@ -524,22 +848,6 @@ export const roadmapItems: RoadmapItem[] = [
     summary: "The badges are reserved. The rules are not built.",
   },
   {
-    id: "wieldable-tools",
-    title: "Wieldable skilling tools",
-    stage: "planned",
-    area: "gameplay",
-    summary:
-      "Equip pickaxes and woodcutting axes in the weapon slot to save inventory space while gathering.",
-  },
-  {
-    id: "polling",
-    title: "Polling system",
-    stage: "planned",
-    area: "community",
-    summary:
-      "Poll booths in the world and voting on the website to guide game changes.",
-  },
-  {
     id: "anti-macro",
     title: "Anti-macro and botting mitigation",
     stage: "planned",
@@ -570,29 +878,6 @@ export const roadmapItems: RoadmapItem[] = [
     area: "world",
     summary:
       "Seasonal holiday events, festive world transformations and unique event items for Halloween, Christmas and Easter.",
-  },
-  {
-    id: "runecraft",
-    title: "Skill: Runecraft",
-    stage: "planned",
-    area: "gameplay",
-    summary:
-      "Craft runes directly from essence at mysterious elemental altars.",
-  },
-  {
-    id: "slayer",
-    title: "Skill: Slayer",
-    stage: "planned",
-    area: "gameplay",
-    summary:
-      "Assignments from Slayer Masters to hunt unique monsters and unlock new Slayer gear and dungeons.",
-  },
-  {
-    id: "hunter",
-    title: "Skill: Hunter",
-    stage: "planned",
-    area: "gameplay",
-    summary: "Track, trap and capture wild creatures across diverse habitats.",
   },
   {
     id: "exploration",
