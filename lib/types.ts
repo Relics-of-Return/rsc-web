@@ -119,6 +119,19 @@ export interface CollectionLogRank {
   staffRank: number
   accountMode: number
   temper: number
+  /** The Collector's rank as an index into COLLECTOR_RANKS; -1 for none. */
+  collectorRank?: number
+  /** The title chosen at the Collector, if any. */
+  title?: string | null
+}
+
+/** Who finished a collection log page first on a world. */
+export interface CollectionLogFirst {
+  sourceID: string
+  name: string
+  username: string
+  /** When the page was finished (unix seconds). */
+  date: number
 }
 
 /** One page of a world's collection log rankings, from `/api/hiscores/collection`. */
@@ -135,6 +148,8 @@ export interface HiscoreCollectionData {
   totalSources: number
   /** When the ranks were rebuilt (unix seconds); 0 before the first rebuild. */
   countedAt: number
+  /** The first to finish each page, in the log's order. */
+  firsts?: CollectionLogFirst[]
   rows: CollectionLogRank[]
 }
 
@@ -180,6 +195,7 @@ export interface DiarySummary {
   temper: number
   complete: Record<string, number>
   claimed: Record<string, number>
+  capeClaimed?: boolean
 }
 
 /** A character's game mode: tier 0 Normal to 3 Realism, path 0 none to 4 Noble. */
@@ -203,6 +219,12 @@ export interface PlayerCollectionLog {
   completions: number
   /** Every distinct item the log can hold. */
   total: number
+  /** The names of the pages they have finished. */
+  completed?: string[]
+  /** The Collector's rank as an index into COLLECTOR_RANKS; -1 for none. */
+  collectorRank?: number
+  /** The title chosen at the Collector, if any. */
+  title?: string | null
 }
 
 /** Player lookup as returned by rsc-www's `/api/hiscores/player`. */

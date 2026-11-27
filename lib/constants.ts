@@ -10,3 +10,15 @@ export const SERVER_LIST_URL: string = "https://rscserverlist.com";
 
 export const SERVER_LIST_VOTE_URL: string =
   "https://rscserverlist.com/vote/6ada2607fcdf84bab73e630e";
+
+export const COLLECTOR_RANKS = [
+  "Bronze",
+  "Iron",
+  "Steel",
+  "Black",
+  "Mithril",
+  "Adamant",
+  "Rune",
+  "Dragon",
+  "Gilded",
+] as const;

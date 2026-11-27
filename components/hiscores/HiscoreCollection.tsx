@@ -3,10 +3,12 @@ import Link from "next/link";
 import { Crown } from "@/components/players/Crown";
 import { IronBadge } from "@/components/players/IronBadge";
 import { Pagination } from "@/components/shared/Pagination";
+import { COLLECTOR_RANKS } from "@/lib/constants";
 import type { CollectionLogRank, HiscoreCollectionData } from "@/lib/types";
 import {
   cn,
   formatNumber,
+  formatUnixDate,
   formatUnixDateTime,
   formatUsername,
 } from "@/lib/utils";
@@ -53,6 +55,21 @@ function PlayerLink({
   );
 }
 
+// the Collector's rank and the title chosen there, under the name
+function CollectorLine({ entry }: { entry: CollectionLogRank }) {
+  const rank = COLLECTOR_RANKS[entry.collectorRank ?? -1];
+
+  if (!rank && !entry.title) return null;
+
+  return (
+    <span className="block text-xs text-text-muted">
+      {rank ? <span className="text-gold-400">{rank} collector</span> : null}
+      {rank && entry.title ? " · " : null}
+      {entry.title ? <span className="italic">{entry.title}</span> : null}
+    </span>
+  );
+}
+
 export function HiscoreCollection({
   data,
   problem,
@@ -78,6 +95,30 @@ export function HiscoreCollection({
             {formatNumber(data.totalSources)} sources to collect. Ranked hourly
             from every player&apos;s log.
           </p>
+
+          {data.firsts?.length ? (
+            <section className="mt-6 rounded-lg border border-gold-500/60 bg-stone-800/60 p-4">
+              <h3 className="font-adventure uppercase tracking-wide text-gold-400">
+                First to finish
+              </h3>
+              <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+                {data.firsts.map((first) => (
+                  <li key={first.sourceID} className="text-text-secondary">
+                    <span className="text-text-primary">{first.name}</span>:{" "}
+                    <Link
+                      href={href({ username: first.username })}
+                      className="text-gold-400 hover:underline"
+                    >
+                      {formatUsername(first.username)}
+                    </Link>{" "}
+                    <span className="text-text-muted">
+                      ({formatUnixDate(first.date)})
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {data.rows.length === 0 ? (
             <p className="mt-12 text-center text-text-secondary">{empty}</p>
@@ -114,6 +155,7 @@ export function HiscoreCollection({
                         </td>
                         <td className="px-4 py-2.5">
                           <PlayerLink entry={entry} href={href} />
+                          <CollectorLine entry={entry} />
                         </td>
                         <td className="px-4 py-2.5 text-right font-medium text-gold-400">
                           {formatNumber(entry.completions)}
