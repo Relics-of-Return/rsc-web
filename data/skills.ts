@@ -20,6 +20,7 @@ export const DEFAULT_SKILLS = [
   'construction',
   'farming',
   'runecraft',
+  'bard',
 ]
 
 export const HISCORE_SKILLS = ['overall', ...DEFAULT_SKILLS]
@@ -30,45 +31,20 @@ const SKILL_LABEL_OVERRIDES: Record<string, string> = {
   herblaw: 'Herblaw',
 }
 
-/** Pretty label for a skill identifier (e.g. `hits` -> `Hitpoints`). */
 export function skillLabel(skill: string): string {
   const override = SKILL_LABEL_OVERRIDES[skill]
   if (override) return override
   return skill.charAt(0).toUpperCase() + skill.slice(1)
 }
 
-const SKILL_ICON_PATHS: Record<string, string> = {
-  attack: '/skills/attack.png',
-  strength: '/skills/strength.png',
-  defense: '/skills/defense.png',
-  ranged: '/skills/ranged.webp',
-  prayer: '/skills/prayer.png',
-  magic: '/skills/magic.webp',
-  cooking: '/skills/cooking.png',
-  woodcutting: '/skills/woodcutting.webp',
-  fletching: '/skills/fletching.webp',
-  fishing: '/skills/fishing.webp',
-  firemaking: '/skills/firemaking.webp',
-  crafting: '/skills/crafting.webp',
-  smithing: '/skills/smithing.webp',
-  mining: '/skills/mining.webp',
-  herblaw: '/skills/herblaw.webp',
-  agility: '/skills/agility.webp',
-  thieving: '/skills/thieving.webp',
-  hits: '/skills/hitpoints.png',
-  overall: '/skills/overall.webp',
-  construction: '/skills/construction.png',
-  farming: '/skills/farming.png',
-  runecraft: '/skills/runecraft.png',
-}
+const SKILL_ICON_NAMES: Record<string, string> = { hits: 'hitpoints' }
 
-/** Public icon path for a skill, or `undefined` when no icon exists. */
 export function skillIconPath(skill: string): string | undefined {
-  return SKILL_ICON_PATHS[skill]
+  if (skill !== 'overall' && !DEFAULT_SKILLS.includes(skill)) return undefined
+  return `/skills/relics-${SKILL_ICON_NAMES[skill] ?? skill}.png`
 }
 
 
-/** A character's combat level from its skill levels, by the game's own formula (rsc-server's getCombatLevel). */
 export function combatLevel(levels: Partial<Record<string, number>>): number {
   const level = (skill: string, base = 1) => levels[skill] ?? base
   const offence = (level('attack') + level('strength')) * 0.25
@@ -81,7 +57,6 @@ export function combatLevel(levels: Partial<Record<string, number>>): number {
 
 export const MAX_LEVEL = 99
 
-/** The experience a level starts at, on RuneScape's curve (1 = 0, 2 = 83, 99 = 13,034,431). */
 export function experienceForLevel(level: number): number {
   let points = 0
 

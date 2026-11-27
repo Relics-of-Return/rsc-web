@@ -4,7 +4,6 @@ import { skillIconPath } from '@/data/skills'
 import { cn } from '@/lib/utils'
 
 interface SkillIconProps {
-  /** Skill identifier, e.g. `attack`, `ranged`, `overall`. */
   skill: string
   className?: string
 }
@@ -26,7 +25,8 @@ export function SkillIcon({ skill, className }: SkillIconProps) {
         src={src}
         alt=""
         fill
-        className="object-contain"
+        unoptimized
+        className="object-contain [image-rendering:pixelated]"
         sizes="1.25rem"
       />
     </span>
