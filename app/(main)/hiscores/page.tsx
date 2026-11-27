@@ -301,7 +301,7 @@ export default async function HiscoresPage({
             No player with that name was found.
           </p>
         ) : (
-          <div className="mt-8 flex flex-col lg:flex-row gap-8 lg:gap-12">
+          <div className="mt-8 flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-12">
             <div className="flex-shrink-0 space-y-6 lg:w-72">
               <PlayerAvatar
                 appearance={appearance}

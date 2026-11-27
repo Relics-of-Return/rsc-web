@@ -32,12 +32,12 @@ export function helmFor(
 }
 
 export const DIARY_AREAS = [
-  { id: 'lumbridge', name: 'Lumbridge & Draynor', taskmaster: 'Hatius Cosaintus', temper: true },
-  { id: 'varrock', name: 'Varrock', taskmaster: 'Toby', temper: true },
-  { id: 'falador', name: 'Falador', taskmaster: 'Sir Rebral', temper: true },
-  { id: 'karamja', name: 'Karamja', taskmaster: 'Pirate Jackie the Fruit', temper: true },
-  { id: 'kandarin', name: 'Kandarin', taskmaster: 'Wedge', temper: false },
-  { id: 'solmara', name: 'Solmara', taskmaster: 'Herald Lyra', temper: false },
+  { id: 'lumbridge', name: 'Lumbridge & Draynor', taskmaster: 'Hatius Cosaintus', temper: true, expansion: false },
+  { id: 'varrock', name: 'Varrock', taskmaster: 'Toby', temper: true, expansion: false },
+  { id: 'falador', name: 'Falador', taskmaster: 'Sir Rebral', temper: true, expansion: false },
+  { id: 'karamja', name: 'Karamja', taskmaster: 'Pirate Jackie the Fruit', temper: true, expansion: false },
+  { id: 'kandarin', name: 'Kandarin', taskmaster: 'Wedge', temper: false, expansion: false },
+  { id: 'solmara', name: 'Solmara', taskmaster: 'Herald Lyra', temper: false, expansion: true },
 ] as const
 
 export const DIARY_TIERS = ['Easy', 'Medium', 'Hard', 'Elite'] as const
