@@ -308,7 +308,7 @@ export const betaAreas: BetaArea[] = [
         careful: true,
       },
       {
-        text: "Old School store interface: bulk purchase and sale quantities (1, 5, 10, X).",
+        text: "Old School store interface: bulk purchase and sale quantities (1, 5, 10, 50).",
       },
       {
         text: "Trading Card Game (TCG): card backs render, card set albums display, and booster packs unpack properly.",
@@ -515,7 +515,7 @@ export const betaAreas: BetaArea[] = [
         text: "Godsword shards forge into a blade at an anvil (80 Smithing); a hilt on the blade makes the godsword; Saradomin's light on the Staff of the Dead makes the Staff of Light.",
       },
       {
-        text: "Drops match old school's rates in the drop viewer (General Graardor's rune longsword shows 8 / 127); Zamorak's spiritual mages list Dragon boots at 1 / 128.",
+        text: "Drops match old school's rates in the drop viewer (General Graardor's rune longsword shows 1 / 15.9, which is 8 in 127); Zamorak's spiritual mages list Dragon boots at 1 / 128.",
       },
     ],
   },
