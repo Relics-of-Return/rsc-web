@@ -6,14 +6,58 @@ export const betaRevision = "2026.11.30-10aed2b566db";
 
 export const betaAreas: BetaArea[] = [
   {
+    title: "Logging in and New Characters",
+    items: [
+      {
+        text: "New login screen (frameless with divider below logo) authenticates successfully; title theme plays; World button displays world star icon.",
+      },
+      {
+        text: "Upon login, Old School welcome screen displays in both Fixed and Resizable modes.",
+      },
+      {
+        text: "**New character** initializes on **Tutorial Island**: Character Creator (drag-to-rotate preview), followed by Gielinor Guide.",
+      },
+      {
+        text: "**Game Mode Selection** interface: all tiers (Normal, Hard, Extreme, Realism) and paths (Gatherer, Artisan, Skiller, Noble) are selectable; Noble path is restricted to Extreme and Realism tiers.",
+      },
+      {
+        text: "All instructor stages function correctly: fishing, cooking, baking, quests, mining, smithing, melee, ranged, banking, prayer, and magic. Each door opens only upon completion of its prerequisite stage, guides character through, and closes automatically.",
+      },
+      {
+        text: "Rats in training pen are level 3. Death on Tutorial Island incurs no item loss and respawns character beside current instructor.",
+      },
+      {
+        text: "Tutorial departure vessel: travel map provides navigation options to Lumbridge and Varrock east docks, transporting player accurately.",
+      },
+      {
+        text: '"Skip Tutorial Island" dialogue option functions correctly for veteran accounts.',
+      },
+      {
+        text: "**Existing character** logging in resumes at previous logout coordinates and never spawns on Tutorial Island.",
+      },
+      {
+        text: "Secondary Gielinor Guide in Lumbridge facilitates mode adjustments: tier changes permit transitions only to faster rates (with experience converted), and path changes allow any valid path for active tier.",
+      },
+      {
+        text: "Tier and path icons display preceding player names in public chat, private messages, and staff list; Game Modes plugin settings modify display preferences accordingly.",
+      },
+    ],
+  },
+  {
     title: "Accounts, Quests and Saved Progress",
     careful: true,
     items: [
+      {
+        text: '**Quests disabled:** quest tab displays "No quests yet"; quest points reflect 0 following initial login; quest NPCs have no dialogue.',
+      },
       {
         text: "Quest-locked content remains accessible: Herblaw without Druidic Ritual, Champions' Guild, Doric's anvils, Lumbridge cook's range, Ardougne and Watchtower teleports, Iban Blast, along with quest doors and gates.",
       },
       {
         text: "Logging out and reconnecting preserves all state: skills, bank, inventory, equipment, farming patches, rune pouches, and game mode.",
+      },
+      {
+        text: "Reloading client webpage mid-session (resumed session) restores character to exact previous coordinates and state.",
       },
     ],
   },
@@ -170,10 +214,19 @@ export const betaAreas: BetaArea[] = [
     title: "Run Energy (Fatigue Removed)",
     items: [
       {
+        text: 'Fatigue is gone: training never says "too tired", and there is no sleeping or sleep word.',
+      },
+      {
+        text: "The run orb beside the minimap shows run energy and toggles running; a runner moves two tiles per tick and energy drains while running.",
+      },
+      {
         text: "Energy recovers while walking or standing, faster at higher Agility; running stops at 0% energy.",
       },
       {
         text: "Run energy and the run toggle persist across logout and relog.",
+      },
+      {
+        text: "Running uses the Old School run animation, viewed from every angle (side, corners, toward and away from the camera), in Classic and HD modes.",
       },
       {
         text: "Status Bars and the Classic Hits / Prayer stack display a run energy bar in place of fatigue; `::stats` lists run energy.",
@@ -187,6 +240,12 @@ export const betaAreas: BetaArea[] = [
     title: "The Idler's Yard (AFK Skilling)",
     careful: true,
     items: [
+      {
+        text: "`::afk` teleports to the yard's gate (walled district east of Varrock East Square); the yard plays Lullaby and is named on the world map.",
+      },
+      {
+        text: "The **AFK Master** sells training time for vote tokens (6 hours per token, up to 24 hours held), both via dialogue and by using a token on him.",
+      },
       {
         text: "Clicking a training spot once trains continuously with no tools or supplies: woodcutting, mining, fishing, firemaking, cooking, smithing and crafting everywhere; fletching, herblaw, thieving, agility, farming and runecraft on members' worlds.",
       },
@@ -208,6 +267,9 @@ export const betaAreas: BetaArea[] = [
       {
         text: "Logging out mid-training and back in on the same tile within 5 minutes resumes training automatically.",
       },
+      {
+        text: "The AFK Master's **Trade** shop sells Idler's (lilac) and Daydreamer's (teal) outfits for AFK tokens: prices are shown in tokens, tokens are deducted exactly, the shop buys nothing back, and the outfits and tokens cannot be traded.",
+      },
     ],
   },
   {
@@ -215,10 +277,25 @@ export const betaAreas: BetaArea[] = [
     careful: true,
     items: [
       {
+        text: "Combat experience calculates proportionally from damage dealt upon each successful strike.",
+      },
+      {
+        text: "Ranged combat: weapon speeds and attack styles apply accurately; darts and throwable knives stack properly; point-blank shooting functions without forced movement.",
+      },
+      {
+        text: "Magic: spells award standard Old School base experience; autocast functions as intended; combat teleportation executes successfully.",
+      },
+      {
+        text: "Consuming food during combat incurs standard 3-tick attack delay.",
+      },
+      {
         text: "Wilderness skull indicator conforms to Old School visuals; King Black Dragon lair entrance levers operate correctly.",
       },
       {
         text: "Count Draynor remains engaged throughout combat and awards appropriate experience upon defeat.",
+      },
+      {
+        text: "Casting spells or discharging arrows maintains stable connection without client or server disconnection.",
       },
       {
         text: "Bandos, Rime, and Cinder armour sets equip properly with correct character model appearance.",

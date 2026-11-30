@@ -48,117 +48,12 @@ export const areaLabels: Record<RoadmapArea, string> = {
 export const roadmapItems: RoadmapItem[] = [
   // DEVELOPMENT (World 4)
   {
-    id: "godwarsdungeon",
-    title: "God Wars Dungeon",
+    id: "agility-guild",
+    title: "Agility Guild",
     stage: "dev",
     area: "gameplay",
     summary:
-      "Old school's God Wars Dungeon under White Wolf Mountain: four factions, their generals and the kill counts that open each lair.",
-    highlights: [
-      "General Graardor, Kree'arra, Commander Zilyana and K'ril Tsutsaroth, each with their bodyguards and mechanics",
-      "Faction areas with their own ways in, a kill count box and altars that recharge prayer",
-      "Armadyl, Bandos and Saradomin gear, godswords and the rest of the loot table",
-      "Shown on the world map's dungeons view",
-    ],
-    remaining: [
-      "Multi-combat in the boss rooms, Nex and the Ancient Prison, Ecumenical keys and instanced rooms",
-    ],
-  },
-  {
-    id: "kbd-lair",
-    title: "King Black Dragon's new lair",
-    stage: "dev",
-    area: "world",
-    summary:
-      "The King Black Dragon moves into old school's lava-lit lair, drawn from its three-headed model.",
-  },
-  {
-    id: "special-attacks",
-    title: "Special attacks",
-    stage: "dev",
-    area: "gameplay",
-    summary:
-      "A special attack bar in the combat tab, with old school's animations and effects for the weapons that have one.",
-    highlights: [
-      "Dragon sword, battleaxe, pickaxe and axe, Excalibur, magic bows, Armadyl crossbow and godswords",
-    ],
-  },
-  {
-    id: "rooftop-agility",
-    title: "Rooftop agility and the Agility Guild",
-    stage: "dev",
-    area: "gameplay",
-    summary:
-      "City rooftop courses from Lumbridge (level 1) to Solmara (95+), with Footless symbols as rewards.",
-    highlights: [
-      "Lumbridge rooftop course: 12 obstacles across the town's roofs, in classic and HD",
-      "Grace sells the six-piece Footless outfit, with dyes unlocked by the harder courses",
-      "The Footless Spire guild in Solmara: courier dispatches, the High Skywalk and timed Spire Trials",
-    ],
-    remaining: ["The remaining 11 city courses"],
-  },
-  {
-    id: "diaries-expansion",
-    title: "Achievement diaries: Kandarin, Solmara and contracts",
-    stage: "dev",
-    area: "gameplay",
-    summary:
-      "Two more regions, gear from every tier, the Achievement diary cape, and daily and weekly contracts.",
-    highlights: [
-      "Kandarin (Wedge, Seers' Village) and Solmara (Herald Lyra)",
-      "Wearable rewards per region, an experience lamp and 2 bank slots per tier",
-      "A redesigned diary window with Regions, Contracts and Perks & Powers",
-    ],
-  },
-  {
-    id: "collection-log-rewards",
-    title: "Collection log rewards",
-    stage: "dev",
-    area: "gameplay",
-    summary:
-      "The Collector in Varrock Museum rewards finished pages, with ranks from Bronze to Gilded and titles to wear.",
-    highlights: [
-      "Claim buttons in the log, world announcements and page seals for boosters or bonus experience",
-      "Ranks give the Collection log book, Staff of collection, bank space and the Collector cape",
-      "Ranks, titles and first completions on the hiscores' Collection log tab",
-    ],
-  },
-  {
-    id: "world-select",
-    title: "World select",
-    stage: "dev",
-    area: "client",
-    summary:
-      "A full world list on the login screen: sortable columns, favourites, player counts and friends on each world.",
-  },
-  {
-    id: "makeovers",
-    title: "Thessalia's makeovers",
-    stage: "dev",
-    area: "gameplay",
-    summary:
-      "Thessalia in Varrock changes hair, beards, clothes and colours in one window, paid only for what changes.",
-  },
-  {
-    id: "yell-news",
-    title: "Yell and world news",
-    stage: "dev",
-    area: "community",
-    summary:
-      "::yell talks to the whole world, and news lines announce big drops, 99s and finished collection logs.",
-  },
-  {
-    id: "interface-dev",
-    title: "Drop tables, smithing window and one font",
-    stage: "dev",
-    area: "client",
-    summary: "Smaller interface additions on their way to beta.",
-    highlights: [
-      "Drop table viewer from Examine or ::drops",
-      "Old school's smithing window at anvils",
-      "Server and player info page in the quests tab",
-      "All in-game text in the chat box's font",
-    ],
+      "The Footless Spire in Solmara: courier dispatches, the High Skywalk and timed Spire Trials, opening with Solmara.",
   },
   {
     id: "bard",
@@ -194,30 +89,142 @@ export const roadmapItems: RoadmapItem[] = [
     summary:
       "Mount and ride horses across the world. Currently in very early-stage.",
   },
-  {
-    id: "wiki",
-    title: "Custom wiki",
-    stage: "dev",
-    area: "community",
-    summary:
-      "A data-driven wiki of every item, monster and shop, directly editable in the browser.",
-  },
-  {
-    id: "world-update",
-    title: "World update",
-    stage: "dev",
-    area: "client",
-    summary:
-      "A reimagining of the world map with modernised environments, rebuilt cities and redesigned regions to deliver a world closer to OSRS in scale, detail and atmosphere.",
-    highlights: [
-      "Tutorial Island, Barbarian Village, Kharidian Desert terrain and Solmara’s ground already in beta",
-    ],
-    remaining: [
-      "Populating Solmara’s cities, scenery, NPCs and dungeons, plus remaining classic town reworks",
-    ],
-  },
 
   // BETA (World 3)
+  {
+    id: "godwarsdungeon",
+    title: "God Wars Dungeon",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Old school's God Wars Dungeon under White Wolf Mountain: four factions, their generals and the kill counts that open each lair.",
+    highlights: [
+      "General Graardor, Kree'arra, Commander Zilyana and K'ril Tsutsaroth, each with their bodyguards and mechanics",
+      "Faction areas with their own ways in, a kill count box and altars that recharge prayer",
+      "Armadyl, Bandos and Saradomin gear, godswords and the rest of the loot table, at old school's exact drop rates",
+      "Shown on the world map's dungeons view",
+    ],
+    remaining: [
+      "Multi-combat in the boss rooms, Nex and the Ancient Prison, Ecumenical keys and instanced rooms",
+    ],
+  },
+  {
+    id: "kbd-lair",
+    title: "King Black Dragon's new lair",
+    stage: "beta",
+    area: "world",
+    summary:
+      "The King Black Dragon moves into old school's lava-lit lair, drawn from its three-headed model.",
+  },
+  {
+    id: "special-attacks",
+    title: "Special attacks",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "A special attack bar in the combat tab, with old school's animations and effects for the weapons that have one.",
+    highlights: [
+      "Dragon sword, battleaxe, pickaxe and axe, Excalibur, magic bows, Armadyl crossbow and godswords",
+    ],
+  },
+  {
+    id: "rooftop-agility",
+    title: "Rooftop agility",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "City rooftop courses from Lumbridge (level 1) to Solmara (95+), with Footless symbols as rewards.",
+    highlights: [
+      "Lumbridge rooftop course: 12 obstacles across the town's roofs, in classic and HD",
+      "Grace sells the six-piece Footless outfit, with dyes unlocked by the harder courses",
+    ],
+    remaining: ["The remaining 11 city courses, and the Agility Guild"],
+  },
+  {
+    id: "diaries-expansion",
+    title: "Achievement diaries: Kandarin, Solmara and contracts",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Two more regions, gear from every tier, the Achievement diary cape, and daily and weekly contracts.",
+    highlights: [
+      "Kandarin (Wedge, Seers' Village) and Solmara (Herald Lyra)",
+      "Wearable rewards per region, an experience lamp and 2 bank slots per tier",
+      "A redesigned diary window with Regions, Contracts and Perks & Powers",
+    ],
+  },
+  {
+    id: "collection-log-rewards",
+    title: "Collection log rewards",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "The Collector in Varrock Museum rewards finished pages, with ranks from Bronze to Gilded and titles to wear.",
+    highlights: [
+      "Claim buttons in the log, world announcements and page seals for boosters or bonus experience",
+      "Ranks give the Collection log book, Staff of collection, bank space and the Collector cape",
+      "Ranks, titles and first completions on the hiscores' Collection log tab",
+    ],
+  },
+  {
+    id: "world-select",
+    title: "World select",
+    stage: "beta",
+    area: "client",
+    summary:
+      "A full world list on the login screen: sortable columns, favourites, player counts and friends on each world.",
+  },
+  {
+    id: "makeovers",
+    title: "Thessalia's makeovers",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Thessalia in Varrock changes hair, beards, clothes and colours in one window, paid only for what changes.",
+  },
+  {
+    id: "yell-news",
+    title: "Yell and world news",
+    stage: "beta",
+    area: "community",
+    summary:
+      "::yell talks to the whole world, and news lines announce big drops, 99s and finished collection logs.",
+  },
+  {
+    id: "interface-dev",
+    title: "Drop tables, smithing window and one font",
+    stage: "beta",
+    area: "client",
+    summary: "Smaller interface additions.",
+    highlights: [
+      "Drop table viewer from Examine or ::drops",
+      "Old school's smithing window at anvils",
+      "Server and player info page in the quests tab",
+      "All in-game text in the chat box's font",
+    ],
+  },
+  {
+    id: "dragonfire-shield",
+    title: "Dragonfire shield",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Forge a draconic visage onto an anti-dragon shield, absorb dragonfire into it, and blast it back at your target.",
+  },
+  {
+    id: "osrs-gloves-boots",
+    title: "Barrows gloves, Ferocious gloves and Dragon boots",
+    stage: "beta",
+    area: "gameplay",
+    summary:
+      "Three old school items, drawn where the game's own gloves and boots are so they fit from every side.",
+    highlights: [
+      "Dragon boots drop from Zamorak's spiritual mages in the God Wars Dungeon",
+      "Gloves can now be worn with a platebody, and boots with platelegs or a plateskirt",
+      "Karamja gloves and the dragon axe sit in the hands",
+    ],
+    remaining: ["A way to earn the Barrows and Ferocious gloves"],
+  },
   {
     id: "farming",
     title: "Skill: Farming",
