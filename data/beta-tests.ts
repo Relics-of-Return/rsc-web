@@ -2,62 +2,18 @@ export type BetaTest = { text: string; careful?: boolean };
 
 export type BetaArea = { title: string; careful?: boolean; items: BetaTest[] };
 
-export const betaRevision = "2026.11.18-2ad8ee658adb";
+export const betaRevision = "2026.11.30-10aed2b566db";
 
 export const betaAreas: BetaArea[] = [
-  {
-    title: "Logging in and New Characters",
-    items: [
-      {
-        text: "New login screen (frameless with divider below logo) authenticates successfully; title theme plays; World button displays world star icon.",
-      },
-      {
-        text: "Upon login, Old School welcome screen displays in both Fixed and Resizable modes.",
-      },
-      {
-        text: "**New character** initializes on **Tutorial Island**: Character Creator (drag-to-rotate preview), followed by Gielinor Guide.",
-      },
-      {
-        text: "**Game Mode Selection** interface: all tiers (Normal, Hard, Extreme, Realism) and paths (Gatherer, Artisan, Skiller, Noble) are selectable; Noble path is restricted to Extreme and Realism tiers.",
-      },
-      {
-        text: "All instructor stages function correctly: fishing, cooking, baking, quests, mining, smithing, melee, ranged, banking, prayer, and magic. Each door opens only upon completion of its prerequisite stage, guides character through, and closes automatically.",
-      },
-      {
-        text: "Rats in training pen are level 3. Death on Tutorial Island incurs no item loss and respawns character beside current instructor.",
-      },
-      {
-        text: "Tutorial departure vessel: travel map provides navigation options to Lumbridge and Varrock east docks, transporting player accurately.",
-      },
-      {
-        text: '"Skip Tutorial Island" dialogue option functions correctly for veteran accounts.',
-      },
-      {
-        text: "**Existing character** logging in resumes at previous logout coordinates and never spawns on Tutorial Island.",
-      },
-      {
-        text: "Secondary Gielinor Guide in Lumbridge facilitates mode adjustments: tier changes permit transitions only to faster rates (with experience converted), and path changes allow any valid path for active tier.",
-      },
-      {
-        text: "Tier and path icons display preceding player names in public chat, private messages, and staff list; Game Modes plugin settings modify display preferences accordingly.",
-      },
-    ],
-  },
   {
     title: "Accounts, Quests and Saved Progress",
     careful: true,
     items: [
       {
-        text: '**Quests disabled:** quest tab displays "No quests yet"; quest points reflect 0 following initial login; quest NPCs have no dialogue.',
-      },
-      {
         text: "Quest-locked content remains accessible: Herblaw without Druidic Ritual, Champions' Guild, Doric's anvils, Lumbridge cook's range, Ardougne and Watchtower teleports, Iban Blast, along with quest doors and gates.",
       },
       {
         text: "Logging out and reconnecting preserves all state: skills, bank, inventory, equipment, farming patches, rune pouches, and game mode.",
-      },
-      {
-        text: "Reloading client webpage mid-session (resumed session) restores character to exact previous coordinates and state.",
       },
     ],
   },
@@ -214,19 +170,10 @@ export const betaAreas: BetaArea[] = [
     title: "Run Energy (Fatigue Removed)",
     items: [
       {
-        text: 'Fatigue is gone: training never says "too tired", and there is no sleeping or sleep word.',
-      },
-      {
-        text: "The run orb beside the minimap shows run energy and toggles running; a runner moves two tiles per tick and energy drains while running.",
-      },
-      {
         text: "Energy recovers while walking or standing, faster at higher Agility; running stops at 0% energy.",
       },
       {
         text: "Run energy and the run toggle persist across logout and relog.",
-      },
-      {
-        text: "Running uses the Old School run animation, viewed from every angle (side, corners, toward and away from the camera), in Classic and HD modes.",
       },
       {
         text: "Status Bars and the Classic Hits / Prayer stack display a run energy bar in place of fatigue; `::stats` lists run energy.",
@@ -240,12 +187,6 @@ export const betaAreas: BetaArea[] = [
     title: "The Idler's Yard (AFK Skilling)",
     careful: true,
     items: [
-      {
-        text: "`::afk` teleports to the yard's gate (walled district east of Varrock East Square); the yard plays Lullaby and is named on the world map.",
-      },
-      {
-        text: "The **AFK Master** sells training time for vote tokens (6 hours per token, up to 24 hours held), both via dialogue and by using a token on him.",
-      },
       {
         text: "Clicking a training spot once trains continuously with no tools or supplies: woodcutting, mining, fishing, firemaking, cooking, smithing and crafting everywhere; fletching, herblaw, thieving, agility, farming and runecraft on members' worlds.",
       },
@@ -267,9 +208,6 @@ export const betaAreas: BetaArea[] = [
       {
         text: "Logging out mid-training and back in on the same tile within 5 minutes resumes training automatically.",
       },
-      {
-        text: "The AFK Master's **Trade** shop sells Idler's (lilac) and Daydreamer's (teal) outfits for AFK tokens: prices are shown in tokens, tokens are deducted exactly, the shop buys nothing back, and the outfits and tokens cannot be traded.",
-      },
     ],
   },
   {
@@ -277,25 +215,10 @@ export const betaAreas: BetaArea[] = [
     careful: true,
     items: [
       {
-        text: "Combat experience calculates proportionally from damage dealt upon each successful strike.",
-      },
-      {
-        text: "Ranged combat: weapon speeds and attack styles apply accurately; darts and throwable knives stack properly; point-blank shooting functions without forced movement.",
-      },
-      {
-        text: "Magic: spells award standard Old School base experience; autocast functions as intended; combat teleportation executes successfully.",
-      },
-      {
-        text: "Consuming food during combat incurs standard 3-tick attack delay.",
-      },
-      {
         text: "Wilderness skull indicator conforms to Old School visuals; King Black Dragon lair entrance levers operate correctly.",
       },
       {
         text: "Count Draynor remains engaged throughout combat and awards appropriate experience upon defeat.",
-      },
-      {
-        text: "Casting spells or discharging arrows maintains stable connection without client or server disconnection.",
       },
       {
         text: "Bandos, Rime, and Cinder armour sets equip properly with correct character model appearance.",
@@ -398,7 +321,9 @@ export const betaAreas: BetaArea[] = [
       {
         text: "Dialogue progression: NPC conversations pause awaiting pointer click or Spacebar input (Classic and mobile layouts preserve legacy pacing).",
       },
-      { text: "Dialogue interfaces anchor within chatbox frame in HD mode." },
+      {
+        text: "Dialogue interfaces anchor within chatbox frame in HD mode.",
+      },
       {
         text: "Chat rendering utilizes Old School typography; chat history scrolls smoothly.",
       },
@@ -411,7 +336,9 @@ export const betaAreas: BetaArea[] = [
       {
         text: "Resource Packs: pack installation, dynamic pack swapping, and restoration of default assets.",
       },
-      { text: "Experience drops: configuration options within Settings tab." },
+      {
+        text: "Experience drops: configuration options within Settings tab.",
+      },
       {
         text: 'Skill compendiums for all skills (Stats tab) and dedicated "Relics of Return" guidebook.',
       },
@@ -492,6 +419,219 @@ export const betaAreas: BetaArea[] = [
       },
       {
         text: "Discord Rich Presence accurately broadcasts active Farming and Runecraft activities.",
+      },
+    ],
+  },
+  {
+    title: "World Select",
+    items: [
+      {
+        text: "The login screen's **World** button opens the full world list: players, ping, friends on each world, country flag and what each world is for.",
+      },
+      {
+        text: "Clicking a column heading sorts by it; clicking again reverses it. The filters hide world types, regions, botting and offline worlds, and the choices are remembered after a reload.",
+      },
+      {
+        text: "A world's heart makes it a favourite that stays at the top; a gold bar marks the world last played on.",
+      },
+      {
+        text: "Click a world then **Play**; a double click or Enter goes straight there; arrow keys move through the list and typing a world's number jumps to it.",
+      },
+      {
+        text: 'The beta world shows a padlock, and picking it explains how to join. A world near its limit shows its count in gold; a full world shows "Full".',
+      },
+      {
+        text: "On a phone the rows are taller and the filters open from a **Filters** button.",
+      },
+    ],
+  },
+  {
+    title: "Thessalia's Makeovers",
+    careful: true,
+    items: [
+      {
+        text: 'Thessalia in Varrock: "I\'d like a makeover" opens the makeover window; the make-over mage and his house west of Falador are gone.',
+      },
+      {
+        text: "The price shown is charged only on **Confirm**, and only for net changes (changing back to your old look is free); Close leaves without paying.",
+      },
+      {
+        text: "Men have 16 hair styles, each with 8 chins/beards; women have 24 hair styles. Tops, trousers and shoe colours change and still look right walking and fighting.",
+      },
+      {
+        text: "The new look is kept after logging out and back in.",
+      },
+    ],
+  },
+  {
+    title: "Yell, News and Collection Log Rewards",
+    items: [
+      {
+        text: "`::yell <message>` (or `::y`) reaches everyone on the world; player chat is white.",
+      },
+      {
+        text: "News lines announce drops worth 75,000+, level 99s and finished collection log pages to the whole world.",
+      },
+      {
+        text: "The Collector, beside the Curator in Varrock Museum, rewards a finished collection log page once: supplies to the bank, a page seal and a TCG card.",
+      },
+      {
+        text: "The collection log's **Claim** button under each page works from anywhere.",
+      },
+      {
+        text: "A page seal buys a booster pack or an hour of 1.25x experience; Collector ranks (Bronze to Gilded) give their rewards and titles.",
+      },
+      {
+        text: "The hiscores' Collection log tab shows ranks, titles, finished pages and who finished each page first.",
+      },
+    ],
+  },
+  {
+    title: "God Wars Dungeon",
+    careful: true,
+    items: [
+      {
+        text: "Tie a rope to the hole on White Wolf Mountain's summit to climb down; the rope stays tied, and the rope at the landing climbs back up.",
+      },
+      {
+        text: "Wearing a god's item stops that god's followers attacking you.",
+      },
+      {
+        text: "The kill count box counts each god's kills, is kept when logging out inside, and is lost on leaving.",
+      },
+      {
+        text: "Each area's way in works: Bandos door with a hammer (70 Strength), Armadyl grapple with a crossbow (70 Ranged), Saradomin rocks with ropes (70 Agility), Zamorak river (70 Hits, drains prayer).",
+      },
+      {
+        text: "A general's door opens at 40 kills of its god; leaving is free; **Peek** shows how many are inside.",
+      },
+      {
+        text: "Generals and bodyguards fight back with room-wide attacks; Protect from missiles stops the ranged ones; an empty room heals its general.",
+      },
+      {
+        text: "Each altar recharges prayer once every 10 minutes and teleports out of the general's room.",
+      },
+      {
+        text: "Godsword shards forge into a blade at an anvil (80 Smithing); a hilt on the blade makes the godsword; Saradomin's light on the Staff of the Dead makes the Staff of Light.",
+      },
+      {
+        text: "Drops match old school's rates in the drop viewer (General Graardor's rune longsword shows 8 / 127); Zamorak's spiritual mages list Dragon boots at 1 / 128.",
+      },
+    ],
+  },
+  {
+    title: "Combat Gear",
+    items: [
+      {
+        text: "The King Black Dragon lives in the new lava-lit lair and is drawn with three heads.",
+      },
+      {
+        text: "Weapons with a special attack fill the special bar in the combat tab (back 10% every 30 seconds); each special plays its own animation and effect.",
+      },
+      {
+        text: "A draconic visage on an anti-dragon shield at an anvil (90 Smithing) makes a dragonfire shield; it absorbs dragonfire charges (up to 50).",
+      },
+      {
+        text: "Operating the dragonfire shield blasts a target within 10 squares; Inspect shows the charges and Empty clears them.",
+      },
+    ],
+  },
+  {
+    title: "Rooftop Agility and Diaries",
+    careful: true,
+    items: [
+      {
+        text: "Lumbridge rooftop course: 12 obstacles from level 1; a failed obstacle drops you to the street and hurts.",
+      },
+      {
+        text: "Laps turn up Footless symbols only you can see and pick up; Grace in Lumbridge courtyard sells the Footless outfit and buys it back at 80%.",
+      },
+      {
+        text: "Kandarin (Wedge, Seers' Village) and Solmara (Herald Lyra, Thorndale harbour) diaries have four tiers each.",
+      },
+      {
+        text: "Each claimed tier gives its gear, an experience lamp and 2 more bank slots; operating the gear uses its daily powers.",
+      },
+      {
+        text: "Daily and weekly contracts: three daily tasks and a weekly one, one free reroll a day; skillers get no combat contracts.",
+      },
+      {
+        text: "The diary window's Regions, Contracts and Perks & Powers tabs work; finishing a task shows a banner; a task can be pinned (Settings turns it off).",
+      },
+    ],
+  },
+  {
+    title: "Windows and Interface",
+    items: [
+      {
+        text: "Examining a monster, or `::drops`, opens the drop viewer: exact rates, amounts, search by monster or item, rare drop table on or off; its scrollbars drag and click.",
+      },
+      {
+        text: "The quests tab's info page shows players online, server and game time, the Well and Evil Tree, your play time and progress, links, and staff online.",
+      },
+      {
+        text: "The hiscores open in a game window.",
+      },
+      {
+        text: "Anvils open the smithing window: bar cost, level, how many a bar makes, and 1, 5, 10, X or All.",
+      },
+      {
+        text: "All game text uses the chat box's font, and small text still fits.",
+      },
+      {
+        text: "Varrock square's new fountain fills vessels.",
+      },
+    ],
+  },
+  {
+    title: "Equipment on the Character",
+    items: [
+      {
+        text: "Karamja gloves sit on the hands from every side, walking, running and fighting.",
+      },
+      {
+        text: "Gloves can be worn with a platebody, and boots with platelegs or a plateskirt.",
+      },
+      {
+        text: "Barrows gloves, Ferocious gloves (80 Attack/Defence) and Dragon boots (60 Defence) look right worn, from every side.",
+      },
+      {
+        text: "A wielded dragon axe is in the hand facing the camera and from behind.",
+      },
+      {
+        text: "Platelegs, tassets, skirts and Footless leggings end at the ankle; your shoes or boots fit under them, running too.",
+      },
+      {
+        text: "Paul in Lumbridge, the Black and White Knights, King Arthur's knights and the Paladins wear boots.",
+      },
+    ],
+  },
+  {
+    title: "Fixes",
+    items: [
+      {
+        text: "Mining makes one strike sound per swing, in time with the pickaxe.",
+      },
+      {
+        text: "Fishing at the Idler's Yard pond doesn't disconnect; the range sizzles once a cook; the gate lets players with training time in and anyone out.",
+      },
+      {
+        text: "After dying to a monster, the character isn't drawn wearing the lost equipment, and picked-up death drops don't stay on the floor.",
+      },
+      {
+        text: "Diary tasks: stringing a yew or magic longbow in Varrock counts; the Lumbridge wool task counts at the castle's wheel; Hickton's Archery Emporium opens; praying at a God Wars altar counts at full prayer.",
+      },
+      {
+        text: "Monsters have no Talk-to option; people you can fight (and pirates) still do.",
+      },
+      {
+        text: "The Evil Tree shows the axe swinging.",
+      },
+      {
+        text: 'A random event monster vanishing mid-fight doesn\'t leave you stuck "in combat".',
+      },
+      {
+        text: "Staff: the item browser scrolls with the wheel and its scrollbar works.",
       },
     ],
   },
