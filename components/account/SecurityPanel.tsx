@@ -10,15 +10,15 @@ import { cn } from '@/lib/utils'
 import { Panel, longDate, relativeTime } from './parts'
 
 /**
- * what the game client can send: letters, digits and _ (anything else becomes
- * _), 20 characters at most. rsc-www and the data server check the same
+ * what the game client can send: printable ASCII without spaces (anything else
+ * becomes _), 20 characters at most. rsc-www and the data server check the same
  */
-const GAME_CHARACTERS = /^[A-Za-z0-9_]*$/
+const GAME_CHARACTERS = /^[!-~]*$/
 
 const ERRORS: Record<string, string> = {
   'wrong-password': 'Your current password is wrong.',
   throttled: 'Too many wrong passwords. Wait five minutes, then try again.',
-  'invalid-password': 'Use 4 to 20 letters, numbers or underscores.',
+  'invalid-password': 'Use 5 to 20 letters, numbers or symbols, without spaces.',
   mismatch: "The two new passwords don't match.",
   'contains-username': "Your new password mustn't contain your username.",
   'same-password': 'Your new password has to be different from the current one.',
@@ -34,7 +34,7 @@ function strength(password: string): { score: number; label: string } {
   if (password.length >= 12) score += 1
   if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score += 1
   if (/\d/.test(password)) score += 1
-  if (/_/.test(password)) score += 1
+  if (/[^A-Za-z0-9]/.test(password)) score += 1
 
   const level = Math.min(4, Math.max(1, score))
   return { score: level, label: ['', 'Weak', 'Fair', 'Good', 'Strong'][level] }
@@ -76,7 +76,7 @@ export function SecurityPanel({ username, worlds }: { username: string; worlds: 
   const [result, setResult] = useState<PasswordChangeResult | null>(null)
 
   const rules = {
-    length: next.length >= 4 && next.length <= 20,
+    length: next.length >= 5 && next.length <= 20,
     characters: next.length > 0 && GAME_CHARACTERS.test(next),
     username: next.length > 0 && !next.toLowerCase().includes(username.toLowerCase()),
     different: next.length > 0 && next !== current,
@@ -180,14 +180,14 @@ export function SecurityPanel({ username, worlds }: { username: string; worlds: 
           <div className="rounded-md border border-stone-700 bg-stone-950/50 p-4">
             <p className="mb-3 text-[11px] font-medium uppercase tracking-wide text-text-muted">Your new password</p>
             <ul className="space-y-2 text-xs">
-              <Rule ok={rules.length}>4 to 20 characters</Rule>
-              <Rule ok={rules.characters}>Letters, numbers and _ only</Rule>
+              <Rule ok={rules.length}>5 to 20 characters</Rule>
+              <Rule ok={rules.characters}>Letters, numbers and symbols, no spaces</Rule>
               <Rule ok={rules.username}>Doesn&apos;t contain your username</Rule>
               <Rule ok={rules.different}>Different from your current one</Rule>
               <Rule ok={rules.match}>Both new passwords match</Rule>
             </ul>
             <p className="mt-4 text-[11px] leading-relaxed text-text-muted">
-              The game can only type letters, numbers and underscores, so other symbols would lock you out of the game.
+              Symbols such as ! &quot; / $ % ? & * ( ) work in the game too. Accented letters and £ can&apos;t be typed there, so leave them out.
             </p>
           </div>
         </form>
