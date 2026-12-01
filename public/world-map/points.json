@@ -50,7 +50,6 @@
     { "type": "bed", "x": 1124, "y": 1446 },
     { "type": "bed", "x": 1152, "y": 1669 },
     { "type": "bed", "x": 1264, "y": 2478 },
-    { "type": "bed", "x": 1319, "y": 1727 },
     { "type": "bed", "x": 1421, "y": 2111 },
     { "type": "bed", "x": 1514, "y": 1560 },
     { "type": "bed", "x": 1548, "y": 1726 },
@@ -215,10 +214,6 @@
     { "type": "osrs/poll-booth", "x": 2239, "y": 1490 },
     { "type": "osrs/clan-hub", "x": 2296, "y": 1451 },
     { "type": "osrs/farming-patch", "x": 2263, "y": 1544 },
-    { "type": "osrs/cooking-range", "x": 2218, "y": 1463 },
-    { "type": "osrs/apothecary", "x": 2242, "y": 1475 },
-    { "type": "osrs/estate-agent", "x": 2227, "y": 1475 },
-    { "type": "osrs/general-store", "x": 2242, "y": 1460 },
     { "type": "osrs/docking-point", "x": 2332, "y": 1409 },
     { "type": "osrs/docking-point", "x": 2365, "y": 1409 },
     { "type": "osrs/water-source", "x": 2251, "y": 1550 },
@@ -274,12 +269,9 @@
     { "type": "osrs/mining-site", "x": 2200, "y": 1640 },
     { "type": "osrs/altar", "x": 2155, "y": 1589 },
     { "type": "osrs/pub", "x": 2077, "y": 1568 },
-    { "type": "osrs/general-store", "x": 2065, "y": 1544 },
-    { "type": "osrs/clothes-shop", "x": 2035, "y": 1547 },
     { "type": "osrs/anvil", "x": 2005, "y": 1538 },
     { "type": "osrs/bank", "x": 1993, "y": 1508 },
     { "type": "osrs/staff-shop", "x": 2026, "y": 1514 },
-    { "type": "osrs/apothecary", "x": 2017, "y": 1559 },
     { "type": "osrs/anvil", "x": 2098, "y": 1496 },
     { "type": "osrs/platebody-shop", "x": 2098, "y": 1505 },
     { "type": "osrs/archery-shop", "x": 2101, "y": 1538 },
@@ -342,6 +334,10 @@
     { "type": "osrs/agility-shortcut", "x": 2767, "y": 8600 },
     { "type": "osrs/map-link", "x": 2671, "y": 8567 },
     { "type": "osrs/dungeon", "x": 1204, "y": 1307 },
-    { "type": "osrs/agility-shortcut", "x": 2788, "y": 8669 }
+    { "type": "osrs/agility-shortcut", "x": 2788, "y": 8669 },
+    { "type": "osrs/hairdresser", "x": 2239, "y": 1472 },
+    { "type": "osrs/clothes-shop", "x": 2227, "y": 1472 },
+    { "type": "osrs/makeover-mage", "x": 2221, "y": 1472 },
+    { "type": "osrs/general-store", "x": 2230, "y": 1457 }
 ]
 

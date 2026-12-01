@@ -229,20 +229,6 @@
     },
     { "text": "Taverley", "x": 1312, "y": 1493, "size": 10, "align": "center" },
     {
-        "text": "Dark Wizards\nTower",
-        "x": 1326,
-        "y": 1703,
-        "size": 10,
-        "align": "center"
-    },
-    {
-        "text": "Make over\nmage",
-        "x": 1337,
-        "y": 1742,
-        "size": 10,
-        "align": "left"
-    },
-    {
         "text": "Chaos\nTemple",
         "x": 1453,
         "y": 1298,
