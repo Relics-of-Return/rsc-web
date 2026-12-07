@@ -2,7 +2,7 @@ export const SITE_NAME = "Relics of Return";
 export const SITE_TAGLINE =
   "A RuneScape Classic private server — browser play, live hiscores and a community worth joining.";
 
-export const DISCORD_URL: string = "https://discord.gg/DtZMaHHfyC";
+export const DISCORD_URL: string = "https://discord.com/invite/TYevFnbCuH";
 
 export const GITHUB_URL: string = "https://github.com/Relics-of-Return";
 
