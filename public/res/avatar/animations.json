@@ -4774,5 +4774,54 @@
         "sprite": 16470,
         "overlay": 2,
         "skin": true
+    },
+    {
+        "name": "inquisitorboots",
+        "gameId": 878,
+        "sprite": 16497,
+        "overlay": 16777215
+    },
+    {
+        "name": "inquisitorchestplate",
+        "gameId": 876,
+        "sprite": 16524,
+        "overlay": 16777215,
+        "skin": true
+    },
+    {
+        "name": "inquisitorgauntlets",
+        "gameId": 879,
+        "sprite": 16551,
+        "overlay": 16777215
+    },
+    {
+        "name": "inquisitorhelm",
+        "gameId": 880,
+        "sprite": 16578,
+        "overlay": 16777215
+    },
+    {
+        "name": "inquisitortassets",
+        "gameId": 877,
+        "sprite": 16605,
+        "overlay": 16777215
+    },
+    {
+        "name": "barrowsgloves",
+        "gameId": 881,
+        "sprite": 16632,
+        "overlay": 16777215
+    },
+    {
+        "name": "dragonboots",
+        "gameId": 882,
+        "sprite": 16659,
+        "overlay": 16777215
+    },
+    {
+        "name": "ferociousgloves",
+        "gameId": 883,
+        "sprite": 16686,
+        "overlay": 16777215
     }
 ]

@@ -1,0 +1,232 @@
+/* Scoped theme for the hiscores player profile view */
+
+.ror-root {
+  color-scheme: dark;
+
+  --ror-bg: #171717;
+  --ror-bg-elevated: #1e1c19;
+  --ror-card: #211f1b;
+  --ror-card-inner: #1b1916;
+  --ror-tab: #1f1d19;
+  --ror-tab-selected: #2d2923;
+  --ror-border: #554f45;
+  --ror-dark-border: #38332c;
+
+  --ror-yellow: #f7eb3c;
+  --ror-orange: #ff981f;
+  --ror-red: #dc3c2e;
+  --ror-green: #22d34a;
+  --ror-gray: #807b72;
+  --ror-light-gray: #b0aa9f;
+  --ror-white: #eae6dd;
+
+  --ror-diary-low: #df4d24;
+  --ror-diary-med: #ec7b1d;
+  --ror-diary-high: #e8b321;
+
+  color: var(--ror-white);
+}
+
+/* Stone panel frame */
+.ror-panel {
+  position: relative;
+  background: radial-gradient(
+      circle at 22% 18%,
+      rgba(255, 255, 255, 0.025),
+      transparent 45%
+    ),
+    radial-gradient(circle at 78% 76%, rgba(0, 0, 0, 0.28), transparent 50%),
+    linear-gradient(180deg, #27241f 0%, #201e1a 50%, #1a1815 100%);
+  border: 2px solid #4a4339;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+    inset 0 0 0 2px #13110e,
+    0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.ror-panel::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(90, 82, 70, 0.45);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* Recessed inner panel (quest scroll list, clog grid, diary rows) */
+.ror-inset {
+  background: linear-gradient(180deg, #191714 0%, #1d1b17 100%);
+  border: 2px solid var(--ror-dark-border);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Individual OSRS skill cell */
+.ror-skill-tile {
+  position: relative;
+  background: linear-gradient(180deg, #322d26 0%, #26221c 58%, #1c1915 100%);
+  border: 1px solid #4a4237;
+  border-radius: 2px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 245, 220, 0.09),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.7),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 140ms ease,
+    filter 140ms ease,
+    background 140ms ease;
+}
+
+.ror-skill-tile:hover,
+.ror-skill-tile:focus-visible {
+  border-color: rgba(255, 152, 31, 0.72);
+  filter: brightness(1.09);
+  outline: none;
+}
+
+.ror-skill-tile--summary {
+  background: linear-gradient(180deg, #2a241d 0%, #1f1b15 58%, #171410 100%);
+  border-color: #5a4b34;
+}
+
+/* Solid pixel-crisp text shadow */
+.ror-text-shadow {
+  text-shadow:
+    1px 1px 0 #000,
+    1.5px 1.5px 0 #000,
+    2px 2px 0 #000;
+}
+
+.ror-text-shadow-sm {
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Button rim */
+.ror-btn {
+  background: linear-gradient(180deg, #2c2822 0%, #1e1b17 100%);
+  border: 1px solid #4f483d;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.55);
+  transition:
+    border-color 140ms ease,
+    filter 140ms ease,
+    background-color 140ms ease;
+}
+
+.ror-btn:hover {
+  border-color: #ff981f;
+  filter: brightness(1.12);
+}
+
+/* 200M shimmer */
+.ror-shimmer-text {
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #e0c3fc,
+    #8ec5fc,
+    #f9f9f9,
+    #ffdde1
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ror-shimmer 3s infinite linear;
+  filter: drop-shadow(1.5px 1.5px 0 #000)
+    drop-shadow(0 0 8px rgba(142, 197, 252, 0.38));
+}
+
+@keyframes ror-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.ror-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #6b6154 #171512;
+}
+
+@supports not (scrollbar-color: auto) {
+  .ror-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .ror-scroll::-webkit-scrollbar-track {
+    background: #171512;
+    border-left: 1px solid #2b2722;
+  }
+  .ror-scroll::-webkit-scrollbar-thumb {
+    background: #6b6154;
+    border: 2px solid #171512;
+    border-radius: 9999px;
+  }
+  .ror-scroll::-webkit-scrollbar-thumb:hover {
+    background: #8b7e6d;
+  }
+}
+
+.ror-popover-card {
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 152, 31, 0.22);
+}
+
+/* Native dialog drawer & modal styling */
+.ror-drawer-dialog {
+  margin: 0;
+  margin-left: auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+.ror-drawer-dialog::backdrop {
+  background: rgba(8, 8, 8, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.ror-search-dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  max-width: min(92vw, 460px);
+  width: 100%;
+  overflow: visible;
+}
+
+.ror-search-dialog::backdrop {
+  background: rgba(6, 6, 6, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ror-shimmer-text {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: #f7eb3c;
+    color: #f7eb3c;
+  }
+  .ror-skill-tile,
+  .ror-btn {
+    transition: none;
+  }
+}

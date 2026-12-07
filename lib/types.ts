@@ -809,3 +809,53 @@ export interface PasswordChangeResult {
   /** The other worlds: changed, kept their own password (reason), or unreachable (null). */
   worlds: { id: number; name: string; changed: boolean | null; reason: string | null }[]
 }
+
+/** A single collected (source, item) entry from `/api/hiscores/profile`. */
+export interface CollectionLogEntry {
+  sourceID: string
+  itemID: number
+  count: number
+  /** Unix timestamp (seconds) when first logged from this source. */
+  firstDate: number
+}
+
+export interface CollectionLogCatalogSlot {
+  id: number
+  name: string
+}
+
+export interface CollectionLogCatalogSource {
+  id: string
+  name: string
+  items: number[]
+  slots?: CollectionLogCatalogSlot[]
+}
+
+export interface CollectionLogCatalogCategory {
+  id: string
+  name: string
+  sources: CollectionLogCatalogSource[]
+}
+
+/** Extended public player profile metadata from `/api/hiscores/profile`. */
+export interface PlayerProfileDetail {
+  /** Unix timestamp (seconds). */
+  createdAt: number
+  /** Unix timestamp (seconds). */
+  lastLogin: number
+  /** Total time played in seconds. */
+  timePlayed: number
+  /** Map of quest key -> stage number (-1 = complete, 0 = not started, >0 = in progress). */
+  quests: Record<string, number>
+  /** Completed achievement diary task IDs. */
+  diaryTasks: string[]
+  /** Per-(source, item) collection log entries. */
+  collectionEntries: CollectionLogEntry[]
+  /** Active collection log catalog from the world's data server, if provided. */
+  collectionCatalog?: CollectionLogCatalogCategory[]
+}
+
+export interface PlayerProfileData {
+  world: number
+  profile: PlayerProfileDetail | null
+}

@@ -3,6 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
 
+  async redirects() {
+    return [
+      {
+        source: '/concept/hiscores',
+        destination: '/hiscores',
+        permanent: true,
+      },
+    ]
+  },
+
   async rewrites() {
     const wiki = process.env.RSC_WIKI_URL ?? 'http://127.0.0.1:3010'
 
@@ -35,13 +45,18 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // Allow public, read-only access to the hiscores, tradepost, and news for the game client's side panels
-      ...['/api/hiscores', '/api/hiscores/:path*', '/api/tradepost', '/api/tradepost/:path*', '/api/news'].map(
-        (source) => ({
-          source,
-          headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
-        }),
-      ),
+      // Allow public, read-only access to the hiscores, tradepost, news, and avatar sprites for the game client's side panels
+      ...[
+        '/api/hiscores',
+        '/api/hiscores/:path*',
+        '/api/tradepost',
+        '/api/tradepost/:path*',
+        '/api/news',
+        '/res/avatar/:path*',
+      ].map((source) => ({
+        source,
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      })),
       {
         source: '/llms.txt',
         headers: [
