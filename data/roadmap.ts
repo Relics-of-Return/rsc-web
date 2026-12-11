@@ -48,6 +48,72 @@ export const areaLabels: Record<RoadmapArea, string> = {
 export const roadmapItems: RoadmapItem[] = [
   // DEVELOPMENT (World 4)
   {
+    id: "deaths-domain",
+    title: "Death's Domain",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "Dying takes you to Death's office between worlds: a gravestone keeps your items for 5 minutes, and Death keeps what's left for you.",
+    highlights: [
+      "Reclaim items from Death, free under 100,000 coins or 5% of their value (halved for Ironmen)",
+      "A Portal out to Lumbridge, Draynor Village, Varrock or Falador",
+      "Death animations from the Lumbridge priest: Trailblazer, Raging Echoes or our own Return",
+    ],
+  },
+  {
+    id: "macs-capes",
+    title: "Mac's Capes: cape emotes, Max and Completionist capes",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "Mac in the Hall of Valor sells every skill cape at level 99, each with its Old School emote.",
+    highlights: [
+      "The Max cape, for 99,000 coins per skill, once every released skill is 99",
+      "The Completionist cape, free for every 99, every quest and every Achievement Diary",
+      "New skills, quests and diaries must be finished before these capes can be worn again",
+    ],
+    remaining: ["Trimmed Max and Completionist capes"],
+  },
+  {
+    id: "foresters-campfire",
+    title: "Forester's Campfire and resting",
+    stage: "dev",
+    area: "gameplay",
+    summary:
+      "Use logs on any fire to build a Forester's Campfire, tend it for full Firemaking experience, and rest beside it.",
+    highlights: [
+      "Each log keeps it burning longer, up to three minutes, from plain logs to magic logs",
+      "Rest at a fire with a cup of tea, or anywhere from the Run orb",
+      "The Resting plugin adds Lounge and Meditate poses, and other players see you rest",
+    ],
+    remaining: ["Creating smooth 2D animations"],
+  },
+  {
+    id: "realm-events",
+    title: "Realm events and Double XP",
+    stage: "dev",
+    area: "community",
+    summary:
+      "Double XP and events run by the team, shown on the website's front page and in game.",
+    highlights: [
+      "The front page and ticker already show live and upcoming events",
+      "In game, Double XP shows above the chatbox and in the Events tab",
+    ],
+  },
+  {
+    id: "launcher",
+    title: "Windows launcher",
+    stage: "dev",
+    area: "client",
+    summary:
+      "A desktop app that opens the game in its own window, keeps it up to date and logs you in when you press Play.",
+    highlights: [
+      "Repair and Roll back, every world with its players and ping, and the latest news",
+      "Discord status, and HD graphics on cards the browser engine refuses",
+      "Join the beta to see and play the beta world",
+    ],
+  },
+  {
     id: "agility-guild",
     title: "Agility Guild",
     stage: "dev",
@@ -57,7 +123,7 @@ export const roadmapItems: RoadmapItem[] = [
   },
   {
     id: "bard",
-    title: "Skill: Bard",
+    title: "New Skill: Bard",
     stage: "dev",
     area: "gameplay",
     summary:
@@ -70,7 +136,7 @@ export const roadmapItems: RoadmapItem[] = [
   },
   {
     id: "construction",
-    title: "Construction",
+    title: "New Skill: Construction",
     stage: "dev",
     area: "gameplay",
     summary:
@@ -82,19 +148,27 @@ export const roadmapItems: RoadmapItem[] = [
     remaining: ["Real-world housing wards, plots, rooms and furniture"],
   },
   {
-    id: "horse-riding",
-    title: "Riding",
+    id: "exploration",
+    title: "New Skill: Exploration",
     stage: "dev",
     area: "gameplay",
     summary:
-      "Mount and ride horses across the world. Currently in very early-stage.",
+      "A new skill for charting forgotten islands, underground caverns and ruins on expeditions.",
+  },
+    {
+    id: "solmara",
+    title: "New Continent: Solmara",
+    stage: "dev",
+    area: "world",
+    summary:
+      "",
   },
 
-  // BETA (World 3)
+  // LIVE (Worlds 1 & 2)
   {
     id: "godwarsdungeon",
     title: "God Wars Dungeon",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Old school's God Wars Dungeon under White Wolf Mountain: four factions, their generals and the kill counts that open each lair.",
@@ -111,7 +185,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "kbd-lair",
     title: "King Black Dragon's new lair",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary:
       "The King Black Dragon moves into old school's lava-lit lair, drawn from its three-headed model.",
@@ -119,7 +193,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "special-attacks",
     title: "Special attacks",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "A special attack bar in the combat tab, with old school's animations and effects for the weapons that have one.",
@@ -130,7 +204,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "rooftop-agility",
     title: "Rooftop agility",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "City rooftop courses from Lumbridge (level 1) to Solmara (95+), with Footless symbols as rewards.",
@@ -143,7 +217,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "diaries-expansion",
     title: "Achievement diaries: Kandarin, Solmara and contracts",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Two more regions, gear from every tier, the Achievement diary cape, and daily and weekly contracts.",
@@ -156,7 +230,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "collection-log-rewards",
     title: "Collection log rewards",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "The Collector in Varrock Museum rewards finished pages, with ranks from Bronze to Gilded and titles to wear.",
@@ -169,7 +243,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "world-select",
     title: "World select",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "A full world list on the login screen: sortable columns, favourites, player counts and friends on each world.",
@@ -177,7 +251,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "makeovers",
     title: "Thessalia's makeovers",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Thessalia in Varrock changes hair, beards, clothes and colours in one window, paid only for what changes.",
@@ -185,7 +259,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "yell-news",
     title: "Yell and world news",
-    stage: "beta",
+    stage: "live",
     area: "community",
     summary:
       "::yell talks to the whole world, and news lines announce big drops, 99s and finished collection logs.",
@@ -193,7 +267,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "interface-dev",
     title: "Drop tables, smithing window and one font",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary: "Smaller interface additions.",
     highlights: [
@@ -204,31 +278,9 @@ export const roadmapItems: RoadmapItem[] = [
     ],
   },
   {
-    id: "dragonfire-shield",
-    title: "Dragonfire shield",
-    stage: "beta",
-    area: "gameplay",
-    summary:
-      "Forge a draconic visage onto an anti-dragon shield, absorb dragonfire into it, and blast it back at your target.",
-  },
-  {
-    id: "osrs-gloves-boots",
-    title: "Barrows gloves, Ferocious gloves and Dragon boots",
-    stage: "beta",
-    area: "gameplay",
-    summary:
-      "Three old school items, drawn where the game's own gloves and boots are so they fit from every side.",
-    highlights: [
-      "Dragon boots drop from Zamorak's spiritual mages in the God Wars Dungeon",
-      "Gloves can now be worn with a platebody, and boots with platelegs or a plateskirt",
-      "Karamja gloves and the dragon axe sit in the hands",
-    ],
-    remaining: ["A way to earn the Barrows and Ferocious gloves"],
-  },
-  {
     id: "farming",
     title: "Skill: Farming",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Allotment, flower, herb, bush, tree, fruit tree and hops patches across Falador, Catherby, Ardougne, Varrock and Solmara.",
@@ -241,7 +293,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "runecraft",
     title: "Skill: Runecraft",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Mine rune and pure essence, craft runes at elemental and catalytic altars, or brave the Abyss and Ourania.",
@@ -254,7 +306,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "run-energy",
     title: "Run energy",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Fatigue and sleeping are gone from every world, replaced by Old School’s run energy and sprint toggle.",
@@ -266,7 +318,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "idlers-yard",
     title: "Idler’s Yard (AFK Zone)",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary:
       "A walled district east of Varrock where vote tokens buy continuous, supply-free training across 14 skills.",
@@ -279,7 +331,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "tutorial-island",
     title: "Tutorial Island and character creator",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary:
       "Old School’s Tutorial Island rebuilt south of the Wizards’ Tower, opening with a 3D character designer.",
@@ -291,7 +343,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "game-modes",
     title: "Game modes: tiers and paths",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Pick an experience tier (Normal, Hard, Extreme or Realism) and a path perk (Gatherer, Artisan, Skiller or Noble).",
@@ -304,7 +356,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "skill-capes",
     title: "Capes of accomplishment",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Skill, achievement, quest, music, maxing and completionist capes.",
@@ -318,12 +370,12 @@ export const roadmapItems: RoadmapItem[] = [
       "Capes for all current skills plus Farming, Runecraft, Hunter, Slayer and Exploration",
       "Max, imbued god, Fire, Infernal and glowing Completionist variants",
     ],
-    remaining: ["Ways to earn non-skill capes and skill cape emotes"],
+    remaining: ["Ways to earn non-skill capes"],
   },
   {
     id: "wieldable-tools",
     title: "Wieldable skilling tools and dragon tier",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "Equip axes and pickaxes in the right hand, including the Old School dragon axe and dragon pickaxe.",
@@ -333,20 +385,9 @@ export const roadmapItems: RoadmapItem[] = [
     ],
   },
   {
-    id: "new-equipment",
-    title: "Bandos, Rime and Cinder equipment",
-    stage: "beta",
-    area: "gameplay",
-    summary:
-      "Three new armour sets along with Cinderfang, the Solari spear, the Etherium longsword, the Wyvern Shield and the Winter Vanguard Pallium.",
-    remaining: [
-      "Not yet obtainable from drops or shops; names, looks and stats subject to change",
-    ],
-  },
-  {
     id: "well-of-goodwill",
     title: "Well of Goodwill",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary:
       "Donate coins or items to the world’s well; every 50M activates an hour of 1.5x XP and 2% better drop rates.",
@@ -358,7 +399,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "voting",
     title: "Voting rewards",
-    stage: "beta",
+    stage: "live",
     area: "community",
     summary:
       "Vote on the RSC Server List once every 24 hours to claim 250,000 coins and a tradeable Vote token in game.",
@@ -370,7 +411,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "polling",
     title: "Polling system",
-    stage: "beta",
+    stage: "live",
     area: "community",
     summary:
       "Poll booths in bank cities open an in-game ballot for staff-authored polls, with a 70% pass threshold.",
@@ -382,7 +423,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "collection-log",
     title: "Collection log",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "Every collectible item you have received, and where it came from, shown over the game without stopping play.",
@@ -396,7 +437,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "hiscore-records",
     title: "Hiscore records and collection log leaderboard",
-    stage: "beta",
+    stage: "live",
     area: "community",
     summary:
       "Two hiscore tabs: who reached 99 and 200 million experience in each skill, and who has completed the most of the collection log.",
@@ -407,7 +448,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "music-system",
     title: "Music player and title theme",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "876 Old School tracks synthesised in the browser, unlocked by exploring towns and dungeons, plus a looping login title theme.",
@@ -418,7 +459,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "skill-guides-shop",
     title: "Skill guides, Old School shop and stretched mode",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "Click any skill to open its unlock guide in Oldschool, Modern or Codex style, alongside an Old School shop window and stretched UI scaling.",
@@ -430,7 +471,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "mobile-overhaul",
     title: "Mobile and tablet overhaul",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "An Old School-styled mobile interface with Portrait 2 as default, see-through landscape chat and tablet resizable support.",
@@ -442,7 +483,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "solmara-desert",
     title: "Solmara continent and Kharidian Desert",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary:
       "A new eastern continent across the sea with 104 mapped locations and a ship from Varrock east pier to Thorndale, plus a redrawn Kharidian Desert.",
@@ -453,7 +494,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "evil-tree",
     title: "Global activity – Evil tree",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary:
       "A strange sapling sprouts near Lumbridge every two hours or so, and everyone who gathers round it brings the tree down together.",
@@ -473,7 +514,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "tcg",
     title: "Trading card game (TCG)",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "A 742-card game played while you play, with packs, foils and trading between players.",
@@ -488,7 +529,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "bank-rework",
     title: "Bank rework",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "The bank rebuilt to Old School’s shape: tabs, a scrolling grid, withdrawals as notes, placeholders and expanded capacity.",
@@ -512,7 +553,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "day-night",
     title: "Day and night",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "The world keeps its own clock: a whole day in an hour, a sun that crosses the sky and a moon that keeps its phase.",
@@ -529,7 +570,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "weather",
     title: "Dynamic weather system and seasons",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "Rain, cloud and storms that everyone shares, with snow, deep snow and ice in winter.",
@@ -543,7 +584,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "gathering",
     title: "Automated gathering",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "One click keeps Woodcutting, Mining, Fishing and Thieving going until something ends it.",
@@ -554,7 +595,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "skilling-animations",
     title: "Work animations",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "Custom work animations across multiple skills, making skilling actions feel more immersive and responsive.",
@@ -584,7 +625,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "hd-graphics",
     title: "HD graphics",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "A GPU renderer with lit scenery, photo ground, reflections, weather and seasons.",
@@ -609,7 +650,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "travel-maps",
     title: "Travel maps",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "Travel destinations on an interactive map, with fares beneath each location and your current position highlighted.",
@@ -625,7 +666,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "profile-page",
     title: "Time played and the Profile page",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "A Profile page on the quests tab, after Old School’s character summary, with time played tracked on every world.",
@@ -639,7 +680,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "interface-updates",
     title: "Prayers, spellbook and XP drops",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "Prayers and spells as grids of Old School’s icons with filters, and XP drops configured RuneLite-style.",
@@ -654,7 +695,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "plugins",
     title: "Plugins and Discord Rich Presence",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "A RuneLite-style plugin system with Discord Rich Presence showing what you are doing.",
@@ -674,7 +715,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "scenery",
     title: "New scenery and interfaces",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary: "Things the world was missing, or that needed an update.",
     highlights: [
@@ -687,7 +728,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "random-event",
     title: "Random events",
-    stage: "beta",
+    stage: "live",
     area: "world",
     summary: "Animated random-event NPCs that turn up while you train.",
     highlights: ["Mining, Woodcutting, Fishing and Prayer"],
@@ -695,7 +736,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "ironman",
     title: "Ironman mode",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary: "Tempered Iron: play on your own, with a helm that shows it.",
     highlights: [
@@ -708,7 +749,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "diaries",
     title: "Achievement diaries",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary: "Four diaries in Old School’s style, with rewards.",
     highlights: ["Shown on the hiscores panel with quest points"],
@@ -716,7 +757,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "orthographic-camera",
     title: "Orthographic camera mode",
-    stage: "beta",
+    stage: "live",
     area: "client",
     summary:
       "A parallel-projection view mode that presents the world in a clean, classic isometric perspective.",
@@ -729,7 +770,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "npc-improvements",
     title: "NPC improvements and baked models",
-    stage: "beta",
+    stage: "live",
     area: "gameplay",
     summary:
       "NPCs converse with several players at once, pass through tight corridors, face their placed direction and render with RSC-matched lighting.",
@@ -741,7 +782,7 @@ export const roadmapItems: RoadmapItem[] = [
   {
     id: "account-page",
     title: "Account hub and play-anywhere logins",
-    stage: "beta",
+    stage: "live",
     area: "community",
     summary:
       "Every world’s character in one place, with a first login on any world creating the character for you.",
@@ -754,8 +795,6 @@ export const roadmapItems: RoadmapItem[] = [
       "A different password for a character that a world already has is still refused",
     ],
   },
-
-  // LIVE (Worlds 1 & 2)
   {
     id: "tradepost",
     title: "Tradepost",
@@ -792,14 +831,6 @@ export const roadmapItems: RoadmapItem[] = [
     summary: "Fixed, resizable and classic layouts.",
   },
   {
-    id: "launcher",
-    title: "Standalone launcher",
-    stage: "live",
-    area: "client",
-    summary:
-      "A desktop client that updates itself, with an opt-in switch for the beta world.",
-  },
-  {
     id: "themes",
     title: "Seasonal login themes",
     stage: "live",
@@ -832,13 +863,6 @@ export const roadmapItems: RoadmapItem[] = [
   },
 
   // PLANNED (not started)
-  {
-    id: "cape-emotes",
-    title: "Skill cape emotes",
-    stage: "planned",
-    area: "gameplay",
-    summary: "An animation that plays while wearing a cape of accomplishment.",
-  },
   {
     id: "clans",
     title: "Clan system",
@@ -885,13 +909,5 @@ export const roadmapItems: RoadmapItem[] = [
     area: "world",
     summary:
       "Seasonal holiday events, festive world transformations and unique event items for Halloween, Christmas and Easter.",
-  },
-  {
-    id: "exploration",
-    title: "Skill: Exploration",
-    stage: "planned",
-    area: "gameplay",
-    summary:
-      "A new skill for charting forgotten islands, underground caverns and ruins on expeditions.",
   },
 ];
