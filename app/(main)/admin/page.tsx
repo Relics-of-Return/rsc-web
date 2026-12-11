@@ -8,6 +8,7 @@ import { BetaTesters } from '@/components/admin/BetaTesters'
 import { CommandLog } from '@/components/admin/CommandLog'
 import { EventManagement } from '@/components/admin/EventManagement'
 import { GuideManagement } from '@/components/admin/GuideManagement'
+import { Information } from '@/components/admin/Information'
 import { NewsManagement } from '@/components/admin/NewsManagement'
 import { PollManagement } from '@/components/admin/PollManagement'
 import { SiteSettings } from '@/components/admin/SiteSettings'
@@ -21,7 +22,7 @@ import { formatUsername } from '@/lib/utils'
 export default function AdminPage() {
   const { user, rank, loading } = useAuth()
   const [activeTab, setActiveTab] = useState<
-    'reports' | 'beta' | 'events' | 'logs' | 'news' | 'polls' | 'guides' | 'settings'
+    'reports' | 'beta' | 'events' | 'info' | 'logs' | 'news' | 'polls' | 'guides' | 'settings'
   >('reports')
 
   if (loading) {
@@ -110,6 +111,16 @@ export default function AdminPage() {
             >
               Events
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'info'}
+              aria-controls="admin-panel-info"
+              onClick={() => setActiveTab('info')}
+              className={tabClass(activeTab === 'info')}
+            >
+              Information
+            </button>
             {isAdministrator(rank) && (
               <>
                 <button
@@ -181,6 +192,11 @@ export default function AdminPage() {
           {activeTab === 'events' && (
             <div id="admin-panel-events" role="tabpanel" aria-label="Events">
               <EventManagement admin={isAdministrator(rank)} />
+            </div>
+          )}
+          {activeTab === 'info' && (
+            <div id="admin-panel-info" role="tabpanel" aria-label="Information">
+              <Information />
             </div>
           )}
           {activeTab === 'logs' && isAdministrator(rank) && (
