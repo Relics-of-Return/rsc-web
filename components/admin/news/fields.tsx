@@ -8,9 +8,11 @@ import type { Align } from '@/lib/news-format'
 import { cn } from '@/lib/utils'
 
 export const NEWS_CATEGORIES = [
-  { value: 0, label: 'Website', description: 'Site, launcher, and community updates.' },
-  { value: 1, label: 'Game', description: 'Content, client, and world updates.' },
-  { value: 2, label: 'Technical', description: 'Infrastructure, fixes, and developer notes.' },
+  { value: 0, label: 'Website', description: 'Site, launcher, hiscores, and account updates.' },
+  { value: 1, label: 'Game Updates', description: 'Content releases, skills, quests, and world updates.' },
+  { value: 2, label: 'Technical', description: 'Maintenance, server fixes, performance, and engine notes.' },
+  { value: 3, label: 'Community', description: 'Events, polls, spotlights, and community announcements.' },
+  { value: 4, label: 'Dev Blog', description: 'Behind-the-scenes design, roadmap, and upcoming features.' },
 ]
 
 export function newsErrorMessage(error: unknown, fallback: string): string {

@@ -254,7 +254,7 @@ export interface PlayerRanksData {
 export interface NewsSummaryArticle {
   id: number
   title: string
-  /** 0 = Website, 1 = Game, 2 = Technical. */
+  /** 0 = Website, 1 = Game Updates, 2 = Technical, 3 = Community, 4 = Dev Blog. */
   category: number
   /** Unix timestamp in seconds. */
   date: number

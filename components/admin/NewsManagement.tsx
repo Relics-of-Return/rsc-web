@@ -3,17 +3,12 @@
 import { useCallback, useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/Button'
+import { newsCategoryStyle } from '@/data/news'
 import { deleteNewsArticle, getAdminNews, getAdminNewsArticle } from '@/lib/api'
 import type { NewsSummaryArticle } from '@/lib/types'
 import { formatUnixDate } from '@/lib/utils'
-import { NEWS_CATEGORIES, newsErrorMessage } from './news/fields'
+import { newsErrorMessage } from './news/fields'
 import { NewsEditor, type NewsEditorArticle } from './news/NewsEditor'
-
-function categoryStyle(category: number): string {
-  if (category === 1) return 'border-moss/50 bg-moss/10 text-moss'
-  if (category === 2) return 'border-ember/50 bg-ember/10 text-ember'
-  return 'border-rune-blue/50 bg-rune-blue/10 text-rune-blue'
-}
 
 export function NewsManagement() {
   const [articles, setArticles] = useState<NewsSummaryArticle[]>([])
@@ -121,9 +116,14 @@ export function NewsManagement() {
                     <a href={`/news/${article.id}`} target="_blank" rel="noreferrer" className="text-gold-400 hover:text-gold-500">{article.title}</a>
                   </td>
                   <td className="hidden px-5 py-3 text-text-secondary sm:table-cell">
-                    <span className={`rounded border px-2 py-1 text-[10px] uppercase tracking-wide ${categoryStyle(article.category)}`}>
-                      {NEWS_CATEGORIES.find((category) => category.value === article.category)?.label ?? 'News'}
-                    </span>
+                    {(() => {
+                      const style = newsCategoryStyle(article.category)
+                      return (
+                        <span className={`rounded border px-2 py-1 text-[10px] uppercase tracking-wide ${style.borderColor} ${style.bgColor} ${style.textColor}`}>
+                          {style.label}
+                        </span>
+                      )
+                    })()}
                   </td>
                   <td className="whitespace-nowrap px-5 py-3 text-right">
                     <Button type="button" variant="ghost" size="sm" onClick={() => startEdit(article)} disabled={locked}>Edit</Button>

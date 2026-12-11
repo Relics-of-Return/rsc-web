@@ -8,7 +8,7 @@ export function NewsMasthead() {
         News Archive
       </h1>
       <p className="mt-4 max-w-2xl text-text-secondary">
-        Announcements, game updates and technical notes from the Relics of Return team.
+        Game updates, community spotlights, dev blogs and technical notes from the Relics of Return team.
       </p>
     </div>
   )
