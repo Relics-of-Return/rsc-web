@@ -18,15 +18,14 @@ import { cn } from "@/lib/utils";
 
 import {
   DAY,
-  REALM_EVENTS,
   WEEK,
   WEEKDAYS,
   formatClock,
   formatCountdown,
   formatShort,
   formatUTC,
-  occurrenceOf,
   schedule,
+  worldsLabel,
   type EventKind,
   type Occurrence,
   type RealmEvent,
@@ -106,6 +105,8 @@ function LocalTime({ time, mounted }: { time: number; mounted: boolean }) {
   return <span className="text-[#857968]"> · {local} your time</span>;
 }
 
+const isExternal = (href: string) => href.startsWith("https://");
+
 function EventLink({
   event,
   className,
@@ -113,13 +114,13 @@ function EventLink({
   event: RealmEvent;
   className?: string;
 }) {
-  const { link } = event;
-  if (!link) return null;
+  if (!event.linkHref) return null;
+  const external = isExternal(event.linkHref);
 
   const content = (
     <>
-      {link.label}
-      {link.external ? (
+      {event.linkLabel || "Find out more"}
+      {external ? (
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
       ) : (
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -127,9 +128,9 @@ function EventLink({
     </>
   );
 
-  return link.external ? (
+  return external ? (
     <a
-      href={link.href}
+      href={event.linkHref}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
@@ -137,7 +138,7 @@ function EventLink({
       {content}
     </a>
   ) : (
-    <Link href={link.href} className={className}>
+    <Link href={event.linkHref} className={className}>
       {content}
     </Link>
   );
@@ -201,22 +202,20 @@ function Spotlight({
       </p>
 
       <dl className="relative mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs">
-        {event.where && (
-          <div className="flex items-center gap-1.5">
-            <dt>
-              <MapPin
-                className={cn(
-                  "h-3.5 w-3.5",
-                  event.danger ? "text-rose-400" : "text-[#a89f8f]",
-                )}
-                aria-label="Where"
-              />
-            </dt>
-            <dd className={event.danger ? "text-rose-300" : "text-[#d0c5af]"}>
-              {event.where}
-            </dd>
-          </div>
-        )}
+        <div className="flex items-center gap-1.5">
+          <dt>
+            <MapPin
+              className={cn(
+                "h-3.5 w-3.5",
+                event.danger ? "text-rose-400" : "text-[#a89f8f]",
+              )}
+              aria-label="Where"
+            />
+          </dt>
+          <dd className={event.danger ? "text-rose-300" : "text-[#d0c5af]"}>
+            {event.where || worldsLabel(event.worlds)}
+          </dd>
+        </div>
         {event.host && (
           <div className="flex items-center gap-1.5">
             <dt>
@@ -311,6 +310,11 @@ function Agenda({
       </div>
 
       <ol className="flex-1 divide-y divide-[#251c12]">
+        {runs.length === 0 && (
+          <li className="px-4 py-6 text-center text-xs text-[#857968]">
+            Nothing else is planned yet.
+          </li>
+        )}
         {runs.map(({ event, start, end, live }) => {
           const kind = KINDS[event.kind];
           const date = new Date(start * 1000);
@@ -339,16 +343,16 @@ function Agenda({
                     aria-hidden="true"
                   />
                   <span className="truncate font-adventure text-base font-bold text-[#f5ebd9] group-hover:text-[#f2ca50]">
-                    {event.link && !event.link.external ? (
+                    {event.linkHref && !isExternal(event.linkHref) ? (
                       <Link
-                        href={event.link.href}
+                        href={event.linkHref}
                         className="after:absolute after:inset-0"
                       >
                         {event.title}
                       </Link>
-                    ) : event.link ? (
+                    ) : event.linkHref ? (
                       <a
-                        href={event.link.href}
+                        href={event.linkHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="after:absolute after:inset-0"
@@ -366,7 +370,7 @@ function Agenda({
                       event.danger ? "text-rose-300/90" : "text-[#a89f8f]"
                     }
                   >
-                    {event.where ?? kind.label}
+                    {event.where || worldsLabel(event.worlds)}
                   </span>
                   <LocalTime time={start} mounted={mounted} />
                 </p>
@@ -394,7 +398,7 @@ function Agenda({
 }
 
 /** The next seven days from midnight UTC, every event a bar on its own row, and a line for now. */
-function WeekTimeline({ now }: { now: number }) {
+function WeekTimeline({ now, events }: { now: number; events: RealmEvent[] }) {
   const date = new Date(now * 1000);
   const from =
     Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) /
@@ -408,19 +412,22 @@ function WeekTimeline({ now }: { now: number }) {
     (_, i) => new Date((from + i * DAY) * 1000),
   );
 
-  const rows = REALM_EVENTS.map((event) => {
-    const runs: Occurrence[] = [];
+  const rows = events
+    .filter((event) => event.startsAt < to && event.endsAt > from)
+    .sort((a, b) => a.startsAt - b.startsAt)
+    .map((event) => ({
+      event,
+      runs: [
+        {
+          event,
+          start: event.startsAt,
+          end: event.endsAt,
+          live: event.startsAt <= now,
+        },
+      ] as Occurrence[],
+    }));
 
-    for (
-      let run = occurrenceOf(event, from);
-      run.start < to;
-      run = occurrenceOf(event, run.end)
-    ) {
-      runs.push(run);
-    }
-
-    return { event, runs };
-  });
+  if (!rows.length) return null;
 
   return (
     <div className="mt-6 hidden gap-3 rounded-sm border border-[#2b2216] bg-[#0f0c08] p-4 md:flex">
@@ -511,11 +518,17 @@ function WeekTimeline({ now }: { now: number }) {
   );
 }
 
-export function RealmEvents({ serverNow }: { serverNow: number }) {
+export function RealmEvents({
+  serverNow,
+  events,
+}: {
+  serverNow: number;
+  events: RealmEvent[];
+}) {
   const now = useNow(serverNow);
   const mounted = useMounted();
 
-  const runs = schedule(REALM_EVENTS, now);
+  const runs = schedule(events, now);
   const [spotlight, ...rest] = runs;
   const liveCount = runs.filter((run) => run.live).length;
 
@@ -570,7 +583,7 @@ export function RealmEvents({ serverNow }: { serverNow: number }) {
         </div>
 
         <Reveal delay={200}>
-          <WeekTimeline now={now} />
+          <WeekTimeline now={now} events={events} />
         </Reveal>
       </div>
     </section>

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Pause, Play } from 'lucide-react'
 
-import { REALM_EVENTS, formatShort, schedule } from '@/data/realm-events'
+import { formatShort, schedule, type RealmEvent } from '@/data/realm-events'
 import type { TickerData, TickerItem, TickerKind } from '@/lib/ticker'
 import { cn } from '@/lib/utils'
 
@@ -18,8 +18,8 @@ const KIND_LABEL: Record<TickerKind, { label: string; tone: string }> = {
 const INTERVAL = 4000
 const REFRESH = 60_000
 
-function eventItems(now: number): TickerItem[] {
-  return schedule(REALM_EVENTS, now)
+function eventItems(events: RealmEvent[], now: number): TickerItem[] {
+  return schedule(events, now)
     .slice(0, 2)
     .map(({ event, start, end, live }) => ({
       id: `event-${event.id}`,
@@ -63,7 +63,7 @@ export function LiveTicker({ className }: { className?: string }) {
   const [now, setNow] = useState<number | null>(null)
 
   const clock = now ?? data?.now ?? 0
-  const all = data ? [...data.items, ...eventItems(clock)] : []
+  const all = data ? [...data.items, ...eventItems(data.events ?? [], clock)] : []
   const current = all.length ? all[index % all.length] : null
 
   useEffect(() => {

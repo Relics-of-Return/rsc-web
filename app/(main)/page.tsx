@@ -7,6 +7,7 @@ import { RealmEvents } from "@/components/sections/RealmEvents";
 import { VoteSection } from "@/components/sections/VoteSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { newsCategoryStyle } from "@/data/news";
+import type { RealmEvent } from "@/data/realm-events";
 import { GITHUB_URL } from "@/lib/constants";
 import { landingFontVariables } from "@/lib/fonts";
 import type { NewsListData, NewsSummaryArticle } from "@/lib/types";
@@ -22,20 +23,32 @@ async function getLatestNews() {
   }
 }
 
+async function getEvents() {
+  try {
+    const data = await fetchWwwJson<{ events?: RealmEvent[] }>("/api/events", {
+      revalidate: 30,
+    });
+    return data.events ?? [];
+  } catch {
+    return [];
+  }
+}
+
 async function getRenderTime() {
   return Math.floor(Date.now() / 1000);
 }
 
 export default async function HomePage() {
-  const [[featured, ...rest], serverNow] = await Promise.all([
+  const [[featured, ...rest], events, serverNow] = await Promise.all([
     getLatestNews(),
+    getEvents(),
     getRenderTime(),
   ]);
 
   return (
     <div className={cn(landingFontVariables, "bg-[#0d0b08] font-sans-body")}>
       <HeroSection serverNow={serverNow} />
-      <RealmEvents serverNow={serverNow} />
+      <RealmEvents serverNow={serverNow} events={events} />
       <VoteSection />
 
       <section className="relative overflow-hidden bg-[#110e0a] py-16 lg:py-24">
@@ -125,13 +138,14 @@ function FeaturedStory({ article }: { article: NewsSummaryArticle }) {
   return (
     <article className="banner-frame group relative mb-12 overflow-hidden rounded-sm bg-[#1b150e] shadow-2xl">
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="relative min-h-[260px] overflow-hidden border-b border-[#3a2d1d] bg-[#0a0806] lg:col-span-7 lg:min-h-[340px] lg:border-b-0 lg:border-r">
+        <div className="relative aspect-video overflow-hidden border-b border-[#3a2d1d] bg-[#0a0806] lg:col-span-7 lg:border-b-0 lg:border-r">
           <Image
-            src="/home/update.png"
+            src={style.image}
             alt=""
             fill
+            unoptimized
             sizes="(min-width: 1024px) 640px, 100vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-cover [image-rendering:pixelated] transition-transform duration-500 ease-out group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1b150e] via-transparent to-transparent lg:hidden" />
         </div>
@@ -185,36 +199,39 @@ function FeaturedStory({ article }: { article: NewsSummaryArticle }) {
 
 function StoryCard({ article }: { article: NewsSummaryArticle }) {
   const style = newsCategoryStyle(article.category);
-  const { Icon } = style;
 
   return (
     <article className="stone-frame group relative flex flex-col justify-between overflow-hidden rounded-sm bg-[#1b150e] shadow-xl">
       <div>
-        <div className="relative h-32 overflow-hidden border-b border-[#342718] bg-[#0e0c08]">
-          <Icon
-            className={cn(
-              "absolute -bottom-6 -right-4 h-36 w-36 opacity-20 transition-transform duration-500 group-hover:scale-110",
-              style.textColor,
-            )}
-            aria-hidden="true"
+        <div className="relative aspect-video overflow-hidden border-b border-[#342718] bg-[#0e0c08]">
+          <Image
+            src={style.image}
+            alt=""
+            fill
+            unoptimized
+            sizes="(min-width: 768px) 384px, 100vw"
+            className="object-cover [image-rendering:pixelated] transition-transform duration-500 ease-out group-hover:scale-105"
           />
-          <span
-            className={cn(
-              "absolute left-2.5 top-2.5 rounded-sm border bg-[#14100b]/90 px-2 py-0.5 font-adventure text-[11px] uppercase tracking-wider backdrop-blur-sm",
-              style.borderColor,
-              style.textColor,
-            )}
-          >
-            {style.label}
-          </span>
         </div>
         <div className="p-5">
-          <time
-            className="mb-2 block font-adventure text-xs text-[#d0c5af]/70"
-            dateTime={new Date(article.date * 1000).toISOString()}
-          >
-            {formatNewsDate(article.date)}
-          </time>
+          <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
+            <span
+              className={cn(
+                "rounded-sm border px-2 py-0.5 font-adventure text-[11px] uppercase tracking-wider",
+                style.borderColor,
+                style.bgColor,
+                style.textColor,
+              )}
+            >
+              {style.label}
+            </span>
+            <time
+              className="font-adventure text-xs text-[#d0c5af]/70"
+              dateTime={new Date(article.date * 1000).toISOString()}
+            >
+              {formatNewsDate(article.date)}
+            </time>
+          </div>
           <h4 className="mb-2.5 font-adventure text-lg font-bold leading-snug text-[#f2ca50] transition-colors group-hover:text-[#ffe088]">
             <Link
               href={`/news/${article.id}`}

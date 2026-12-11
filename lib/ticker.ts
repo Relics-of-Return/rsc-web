@@ -5,6 +5,7 @@ import { formatAgo, formatCompact } from './tradepost'
 import type { NewsListData, ServerStatusData, TradepostMarketData, WorldsData } from './types'
 import { formatNumber } from './utils'
 import { fetchWwwJson } from './www'
+import type { RealmEvent } from '@/data/realm-events'
 
 export type TickerKind = 'realm' | 'news' | 'market' | 'event'
 
@@ -18,6 +19,7 @@ export interface TickerItem {
 
 export interface TickerData {
   items: TickerItem[]
+  events: RealmEvent[]
   now: number
 }
 
@@ -27,11 +29,12 @@ const REVALIDATE = 30
 export async function getTicker(): Promise<TickerData> {
   const cached = { revalidate: REVALIDATE }
 
-  const [status, worlds, news, market] = await Promise.all([
+  const [status, worlds, news, market, events] = await Promise.all([
     fetchWwwJson<ServerStatusData>('/api/status', cached).catch(() => null),
     fetchWwwJson<WorldsData>('/api/worlds', cached).catch(() => null),
     fetchWwwJson<NewsListData>('/api/news?page=0', cached).catch(() => null),
     fetchWwwJson<TradepostMarketData>('/api/tradepost?world=1', cached).catch(() => null),
+    fetchWwwJson<{ events?: RealmEvent[] }>('/api/events', cached).catch(() => null),
   ])
 
   const items: TickerItem[] = []
@@ -80,5 +83,5 @@ export async function getTicker(): Promise<TickerData> {
     }
   }
 
-  return { items, now: Math.floor(Date.now() / 1000) }
+  return { items, events: events?.events ?? [], now: Math.floor(Date.now() / 1000) }
 }
