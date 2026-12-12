@@ -64,6 +64,7 @@ interface HiscoresPageProps {
 }
 
 const MODES: { id: HiscoreModeId; label: string; tier?: number }[] = [
+  { id: "all", label: "All" },
   { id: "normal", label: "Normal", tier: 0 },
   { id: "hard", label: "Hard", tier: 1 },
   { id: "extreme", label: "Extreme", tier: 2 },
@@ -72,7 +73,29 @@ const MODES: { id: HiscoreModeId; label: string; tier?: number }[] = [
 ];
 
 const modeLabel = (id: HiscoreModeId) =>
-  MODES.find((m) => m.id === id)?.label ?? "";
+  id === "all" ? "" : (MODES.find((m) => m.id === id)?.label ?? "");
+
+const XP_RATE_MENU = {
+  label: "XP rate",
+  options: MODES.filter((m) => m.tier !== undefined),
+};
+const MODE_MENUS = [
+  XP_RATE_MENU,
+  { label: "Game mode", options: MODES.filter((m) => m.id === "ironman") },
+];
+
+const modeIcon = (m: (typeof MODES)[number]) =>
+  m.tier !== undefined ? (
+    <GameModeBadges gameMode={{ tier: m.tier, path: 0 }} />
+  ) : m.id === "ironman" ? (
+    <IronBadge accountMode={1} temper={0} />
+  ) : null;
+
+const MODE_BUTTON =
+  "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wide border transition-colors";
+const MODE_ON = "border-gold-500/60 bg-gold-500/10 text-gold-400";
+const MODE_OFF =
+  "border-stone-700 text-text-secondary hover:border-gold-500/40 hover:text-gold-400";
 
 const TABS = [
   { id: "skills", label: "Skills" },
@@ -110,7 +133,8 @@ export async function generateMetadata({ searchParams }: HiscoresPageProps) {
   }
 
   return {
-    title: `${modeLabel(hiscoreModeOf(mode))} ${skillLabel(skill ?? "overall")} Hiscores`,
+    title:
+      `${modeLabel(hiscoreModeOf(mode))} ${skillLabel(skill ?? "overall")} Hiscores`.trim(),
   };
 }
 
@@ -159,6 +183,11 @@ export default async function HiscoresPage({
       : "skills";
   const page = Math.max(0, Number.parseInt(rawPage ?? "0", 10) || 0);
   const mode = hiscoreModeOf(rawMode);
+  const recordMode: HiscoreModeId = XP_RATE_MENU.options.some(
+    (r) => r.id === mode,
+  )
+    ? mode
+    : "all";
   const milestone: HiscoreMilestone = rawMilestone === "200m" ? "200m" : "99";
   const period: VotePeriod = rawPeriod === "all" ? "all" : "month";
   const skill =
@@ -181,6 +210,8 @@ export default async function HiscoresPage({
 
     if (t === "records") {
       sp.set("tab", "records");
+      const rm = params.mode ?? recordMode;
+      if (rm !== "all") sp.set("mode", rm);
       const ms = params.milestone ?? milestone;
       if (ms !== "99") sp.set("milestone", ms);
       const s = params.skill ?? recordSkill;
@@ -192,7 +223,7 @@ export default async function HiscoresPage({
       if ((params.period ?? period) === "all") sp.set("period", "all");
     } else {
       const m = params.mode ?? mode;
-      if (m !== "normal") sp.set("mode", m);
+      if (m !== "all") sp.set("mode", m);
       const s = params.skill ?? skill;
       if (s !== "overall") sp.set("skill", s);
     }
@@ -204,8 +235,63 @@ export default async function HiscoresPage({
     return qs ? `/hiscores?${qs}` : "/hiscores";
   };
 
+  const modeFilter = (menus: typeof MODE_MENUS, current: HiscoreModeId) => (
+    <div className="mt-8 flex flex-wrap justify-center gap-2">
+      <Link
+        href={buildHref({ mode: "all", page: 0 })}
+        aria-current={current === "all" ? "page" : undefined}
+        className={cn(MODE_BUTTON, current === "all" ? MODE_ON : MODE_OFF)}
+      >
+        All
+      </Link>
+
+      {menus.map(({ label, options }) => {
+        const picked = options.find((o) => o.id === current);
+
+        return (
+          <details key={`${label}-${current}`} className="relative">
+            <summary
+              className={cn(
+                MODE_BUTTON,
+                "cursor-pointer list-none [&::-webkit-details-marker]:hidden",
+                picked ? MODE_ON : MODE_OFF,
+              )}
+            >
+              {picked ? (
+                <>
+                  {modeIcon(picked)}
+                  {picked.label}
+                </>
+              ) : (
+                label
+              )}
+              <span aria-hidden>▾</span>
+            </summary>
+            <div className="absolute left-0 z-20 mt-1 flex min-w-full flex-col overflow-hidden rounded-md border border-stone-700 bg-stone-900 shadow-lg">
+              {options.map((o) => (
+                <Link
+                  key={o.id}
+                  href={buildHref({ mode: o.id, page: 0 })}
+                  aria-current={o.id === current ? "page" : undefined}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors",
+                    o.id === current
+                      ? "bg-gold-500/10 text-gold-400"
+                      : "text-text-secondary hover:bg-stone-800 hover:text-gold-400",
+                  )}
+                >
+                  {modeIcon(o)}
+                  {o.label}
+                </Link>
+              ))}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  );
+
   const visitor = await pageHiscoreHeaders();
-  // started now and awaited after each tab's own request, so the two run together
   const worldsPromise = getHiscoreWorlds(visitor);
   const worldQuery = world === 1 ? "" : `&world=${world}`;
 
@@ -423,6 +509,7 @@ export default async function HiscoresPage({
       const query = new URLSearchParams({ milestone, page: String(page) });
       if (recordSkill) query.set("skill", recordSkill);
       if (world !== 1) query.set("world", String(world));
+      if (recordMode !== "all") query.set("mode", recordMode);
 
       records = await fetchWwwJson<HiscoreRecordsData>(
         `/api/hiscores/records?${query}`,
@@ -440,16 +527,19 @@ export default async function HiscoresPage({
       <Container className="py-16">
         <SectionTitle
           eyebrow={worldName(worlds) ?? "Records"}
-          title="Records"
+          title={`${modeLabel(recordMode)} Records`.trim()}
           description=""
         />
 
         {header(worlds)}
 
+        {modeFilter([XP_RATE_MENU], recordMode)}
+
         <HiscoreRecords
           data={records}
           problem={problem}
           milestone={milestone}
+          mode={recordMode}
           skill={recordSkill}
           page={page}
           skills={RECORD_SKILLS}
@@ -556,36 +646,19 @@ export default async function HiscoresPage({
     <Container className="py-16">
       <SectionTitle
         eyebrow={worldName(worlds) ?? "Rankings"}
-        title={`${modeLabel(mode)} ${skillLabel(skill)} Hiscores`}
+        title={`${modeLabel(mode)} ${skillLabel(skill)} Hiscores`.trim()}
         description={
-          mode === "ironman"
-            ? "Ironman accounts ranked among themselves."
-            : `${modeLabel(mode)} characters ranked among themselves.`
+          mode === "all"
+            ? "Every character ranked together."
+            : mode === "ironman"
+              ? "Ironman accounts ranked among themselves."
+              : `${modeLabel(mode)} characters ranked among themselves.`
         }
       />
 
       {header(worlds)}
 
-      <div className="mt-8 flex flex-wrap justify-center gap-2">
-        {MODES.map((m) => (
-          <Link
-            key={m.id}
-            href={buildHref({ mode: m.id, page: 0 })}
-            className={cn(
-              "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wide border transition-colors",
-              m.id === mode
-                ? "border-gold-500/60 bg-gold-500/10 text-gold-400"
-                : "border-stone-700 text-text-secondary hover:border-gold-500/40 hover:text-gold-400",
-            )}
-          >
-            {m.id === "ironman" && <IronBadge accountMode={1} temper={0} />}
-            {m.tier !== undefined && (
-              <GameModeBadges gameMode={{ tier: m.tier, path: 0 }} />
-            )}
-            {m.label}
-          </Link>
-        ))}
-      </div>
+      {modeFilter(MODE_MENUS, mode)}
 
       <div className="mt-10 flex flex-wrap justify-center gap-2">
         {HISCORE_SKILLS.map((s) => (

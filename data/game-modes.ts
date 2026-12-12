@@ -1,13 +1,7 @@
-/**
- * Game modes (tiers and paths), mirroring the data server's game-modes.json.
- * Tier 0 is Normal, path 0 is no path; their icons are blank.
- */
-
 import type { GameMode } from '@/lib/types'
 
 export interface GameTier {
   name: string
-  /** The multiplier shown on the icon, e.g. "10x". */
   tag: string | null
   icon: string | null
 }
@@ -32,8 +26,8 @@ export const PATHS: GamePath[] = [
   { name: 'Noble', icon: '/gamemodes/path-noble.png' },
 ]
 
-/** The hiscores `mode` values; anything else is `normal`. */
 export const HISCORE_MODE_IDS = [
+  'all',
   'ironman',
   'normal',
   'hard',
@@ -44,14 +38,13 @@ export const HISCORE_MODE_IDS = [
 export type HiscoreModeId = (typeof HISCORE_MODE_IDS)[number]
 
 export function hiscoreModeOf(raw: string | null | undefined): HiscoreModeId {
-  return HISCORE_MODE_IDS.find((id) => id === raw) ?? 'normal'
+  return HISCORE_MODE_IDS.find((id) => id === raw) ?? 'all'
 }
 
 export function tierTitle(tier: GameTier): string {
   return tier.tag ? `${tier.name} (${tier.tag})` : tier.name
 }
 
-/** Words for a mode, e.g. "Hard (10x) · Gatherer". */
 export function gameModeText(gameMode: GameMode): string {
   const tier = TIERS[gameMode.tier]
   const path = PATHS[gameMode.path]
@@ -59,7 +52,6 @@ export function gameModeText(gameMode: GameMode): string {
   return `${tier ? tierTitle(tier) : 'Unknown'} · ${path ? path.name : 'Unknown path'}`
 }
 
-/** A character's mode in words, e.g. "Ironman · Hard (10x) · Gatherer". */
 export function characterModeText(accountMode: number | null | undefined, gameMode: GameMode | null | undefined): string {
   const words = [Number(accountMode) === 1 ? 'Ironman' : null, gameMode ? gameModeText(gameMode) : gameMode === null ? 'Mode not chosen yet' : null]
   return words.filter(Boolean).join(' · ') || 'Normal'

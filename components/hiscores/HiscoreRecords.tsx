@@ -31,6 +31,7 @@ interface HiscoreRecordsProps {
   data: HiscoreRecordsData | null;
   problem: RecordsProblem | null;
   milestone: HiscoreMilestone;
+  mode: string;
   skill: string;
   page: number;
   skills: string[];
@@ -82,11 +83,15 @@ export function HiscoreRecords({
   data,
   problem,
   milestone,
+  mode,
   skill,
   page,
   skills,
   href,
 }: HiscoreRecordsProps) {
+  
+  const playersKey = mode === "all" ? "all" : mode;
+  const ironmenKey = mode === "all" ? "ironman" : `${mode}Ironman`;
   const current =
     MILESTONES.find(({ id }) => id === milestone) ?? MILESTONES[0];
   const firsts = new Map(
@@ -198,10 +203,10 @@ export function HiscoreRecords({
                             </span>
                           </td>
                           <td className="px-4 py-2.5 text-right font-medium text-gold-400">
-                            {formatNumber(counts[entry]?.all)}
+                            {formatNumber(counts[entry]?.[playersKey])}
                           </td>
                           <td className="px-4 py-2.5 text-right text-text-secondary">
-                            {formatNumber(counts[entry]?.ironman)}
+                            {formatNumber(counts[entry]?.[ironmenKey])}
                           </td>
                         </tr>
                       ))}
@@ -210,10 +215,10 @@ export function HiscoreRecords({
                           Every skill
                         </td>
                         <td className="px-4 py-2.5 text-right font-semibold text-gold-400">
-                          {formatNumber(counts.every?.all)}
+                          {formatNumber(counts.every?.[playersKey])}
                         </td>
                         <td className="px-4 py-2.5 text-right font-semibold text-text-secondary">
-                          {formatNumber(counts.every?.ironman)}
+                          {formatNumber(counts.every?.[ironmenKey])}
                         </td>
                       </tr>
                     </tbody>

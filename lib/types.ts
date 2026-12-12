@@ -88,9 +88,11 @@ export interface HiscoreRecord {
 }
 
 /** How many players have a milestone in a skill, and how many are Ironmen. */
+/** Everyone and ironmen, plus each XP rate's (`hard`, `hardIronman`). */
 export interface MilestoneCount {
   all: number
   ironman: number
+  [group: string]: number
 }
 
 /** The records for one milestone on one world, from `/api/hiscores/records`. */
