@@ -292,6 +292,13 @@
     { "type": "osrs/dungeon", "x": 1711, "y": 539 },
     { "type": "osrs/agility-training", "x": 2314, "y": 2543 },
     { "type": "osrs/minigame-map", "x": 2251, "y": 2585 },
-    { "type": "osrs/agility-training", "x": 3520, "y": 1214 }
+    { "type": "osrs/agility-training", "x": 3520, "y": 1214 },
+    { "type": "osrs/clothes-shop", "x": 2326, "y": 1511 },
+    { "type": "osrs/task-master", "x": 2293, "y": 1481 },
+    { "type": "osrs/task-master", "x": 2059, "y": 1931 },
+    { "type": "osrs/task-master", "x": 1546, "y": 1619 },
+    { "type": "osrs/task-master", "x": 883, "y": 1379 },
+    { "type": "osrs/task-master", "x": 3334, "y": 1196 },
+    { "type": "osrs/fishing-shop", "x": 1279, "y": 2669 }
 ]
 
