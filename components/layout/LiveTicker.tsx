@@ -78,7 +78,7 @@ export function LiveTicker({ className }: { className?: string }) {
   }, [held, stopped, all.length])
 
   if (!current) {
-    return <span className={cn('text-text-muted', className)}>…</span>
+    return <span className={cn('flex h-5 items-center text-text-muted', className)}>…</span>
   }
 
   const kind = KIND_LABEL[current.kind]

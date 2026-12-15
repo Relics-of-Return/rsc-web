@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
 import Link from "next/link";
 import { PlayCircle } from "lucide-react";
 
@@ -58,8 +58,54 @@ function useHeroParallax() {
   return { sectionRef, backdropRef, contentRef };
 }
 
+function useHeroVideoVisibility(sectionRef: RefObject<HTMLElement | null>) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const section = sectionRef.current;
+    if (!video || !section) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      return;
+    }
+
+    let inView = true;
+
+    const sync = () => {
+      if (inView && !document.hidden) {
+        if (video.paused) void video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.pause();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(section);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      video.pause();
+    };
+  }, [sectionRef]);
+
+  return videoRef;
+}
+
 export function HeroSection({ serverNow }: { serverNow: number }) {
   const { sectionRef, backdropRef, contentRef } = useHeroParallax();
+  const videoRef = useHeroVideoVisibility(sectionRef);
 
   return (
     <section
@@ -72,13 +118,27 @@ export function HeroSection({ serverNow }: { serverNow: number }) {
         aria-hidden="true"
       >
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          className="absolute inset-0 h-full w-full scale-105 object-cover object-center brightness-[0.45] contrast-110"
+          preload="metadata"
+          poster="/splash/splash-poster.jpg"
+          disablePictureInPicture
+          disableRemotePlayback
+          className="absolute inset-0 h-full w-full scale-105 object-cover object-center"
         >
-          <source src="/splash/splash.mp4" type="video/mp4" />
+          <source
+            src="/splash/splash-720.mp4"
+            type="video/mp4"
+            media="(max-width: 1023px)"
+          />
+          <source
+            src="/splash/splash-1080.mp4"
+            type="video/mp4"
+            media="(min-width: 1024px)"
+          />
         </video>
       </div>
 
