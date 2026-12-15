@@ -15,17 +15,11 @@ const pad = (value: number) => String(value).padStart(2, "0");
 const plural = (value: number, unit: string) =>
   `${value} ${value === 1 ? unit : `${unit}s`}`;
 
-/** Spoken date; the hero's target is an Eastern-time instant, so pin the zone. */
 const TARGET_DATE_LABEL = new Date(COUNTDOWN_TARGET_ISO).toLocaleDateString(
   "en-US",
   { dateStyle: "long", timeZone: "America/Toronto" },
 );
 
-/**
- * Alagard's figures are proportional (and it has no `tnum` feature), so each
- * digit gets a fixed 0.625em cell — the width of its widest glyph — to stop the
- * seconds from nudging the whole value back and forth every tick.
- */
 function Digits({ value }: { value: number }) {
   return (
     <span className="inline-flex font-adventure text-[1.85rem] leading-none text-[#f2ca50] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-[2.35rem]">
@@ -51,7 +45,6 @@ function Unit({ value, label }: { value: number; label: string }) {
   );
 }
 
-/** A hairline with a small gold lozenge, between two units. */
 function Separator() {
   return (
     <span
@@ -64,13 +57,6 @@ function Separator() {
   );
 }
 
-/**
- * The official release countdown, set into the landing hero as an engraved
- * plaque under the tagline.
- *
- * `serverNow` (unix seconds) comes from the home page so the first render is
- * identical on both sides of hydration; it starts ticking once mounted.
- */
 export function HeroCountdown({
   serverNow,
   delayMs = 420,
@@ -112,7 +98,9 @@ export function HeroCountdown({
 
   return (
     <div
-      className="fx-fade-in-up mb-5 flex flex-col items-center"
+      className={`fx-fade-in-up mb-5 flex flex-col items-center${
+        parts.expired ? " hidden" : ""
+      }`}
       style={{ animationDelay: `${delayMs}ms` }}
     >
       <p className="mb-2.5 flex items-center gap-2.5 font-label text-[9.5px] uppercase tracking-[0.28em] text-[#ecdfbd]/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] sm:gap-3 sm:text-[10.5px]">
