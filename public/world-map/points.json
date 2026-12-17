@@ -299,6 +299,12 @@
     { "type": "osrs/task-master", "x": 1546, "y": 1619 },
     { "type": "osrs/task-master", "x": 883, "y": 1379 },
     { "type": "osrs/task-master", "x": 3334, "y": 1196 },
-    { "type": "osrs/fishing-shop", "x": 1279, "y": 2669 }
+    { "type": "osrs/fishing-shop", "x": 1279, "y": 2669 },
+    { "type": "osrs/bank", "x": 958, "y": 9131 },
+    { "type": "osrs/altar", "x": 898, "y": 9104 },
+    { "type": "osrs/cooking-range", "x": 970, "y": 9095 },
+    { "type": "osrs/water-source", "x": 970, "y": 9107 },
+    { "type": "osrs/pottery-wheel", "x": 946, "y": 9098 },
+    { "type": "osrs/furnace", "x": 946, "y": 9113 }
 ]
 
