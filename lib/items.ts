@@ -1,10 +1,10 @@
 import 'server-only'
 
-import items from '@2003scape/rsc-data/config/items.json'
+import items from '@/data/items.json'
 
 // the item definitions the tradepost pages name and describe items with.
-// server-only: the whole table is ~300KB, and pages pass on just the fields
-// they draw
+// server-only: the whole table is ~450KB, and pages pass on just the fields
+// they draw. promote writes it from the live worlds (scripts/release/web-items.js)
 
 const COINS_ID = 10
 

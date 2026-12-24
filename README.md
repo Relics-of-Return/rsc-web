@@ -75,7 +75,7 @@ Relics of Return is a non-commercial archival project that preserves the gamepla
 | Data fetching | Server components and route handlers for first paint; SWR for live polling |
 | Validation | Zod (registration and login forms) |
 | Components and icons | Radix UI Slot, lucide-react, clsx, tailwind-merge |
-| Game data | `@2003scape/rsc-data`, `@2003scape/rsc-world-map`, `canvas` |
+| Game data | `data/items.json` (written by the release commands), `@2003scape/rsc-world-map`, `canvas` |
 | Linting | ESLint 9 with `eslint-config-next` |
 
 ## Architecture

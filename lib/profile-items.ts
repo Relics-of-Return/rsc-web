@@ -3,8 +3,7 @@ import 'server-only'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import itemsJson from '@2003scape/rsc-data/config/items.json'
-
+import itemsJson from '@/data/items.json'
 import type { CollectionLogCatalogCategory } from '@/lib/types'
 
 export interface ProfileItemMeta {
