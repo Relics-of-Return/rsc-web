@@ -242,7 +242,7 @@ export default function DownloadSection() {
                 <h4>Windows SmartScreen notice?</h4>
               </div>
               <p className="text-xs text-[#d0c5af] leading-relaxed">
-                As an open-source community preservation project without a paid corporate certificate, simply click <strong className="text-[#ece1d6]">More info</strong> then <strong className="text-[#f2ca50]">Run anyway</strong>.
+                As a community preservation project without a paid corporate certificate, simply click <strong className="text-[#ece1d6]">More info</strong> then <strong className="text-[#f2ca50]">Run anyway</strong>.
               </p>
             </div>
           </div>

@@ -463,7 +463,7 @@ export const DIARY_CATALOG: DiaryRegionDefinition[] = [
         id: 'kar-h-bridge',
         tier: 2,
         text: 'Balance across the log bridge in the Karamja jungle',
-        hint: 'Cross the slippery log bridge in central Karamja.',
+        hint: 'Cross the slippery log bridge over the river in eastern Karamja.',
       },
       {
         id: 'kar-l-adamant',
@@ -487,7 +487,7 @@ export const DIARY_CATALOG: DiaryRegionDefinition[] = [
         id: 'kar-m-stones',
         tier: 1,
         text: 'Jump the stepping stones in Karamja',
-        hint: 'Jump across the stepping stones in western Karamja.',
+        hint: 'Jump across the stepping stones over the river in southern Karamja.',
       },
       {
         id: 'kar-h-gemrock',

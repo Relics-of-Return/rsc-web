@@ -2,9 +2,264 @@ export type BetaTest = { text: string; careful?: boolean };
 
 export type BetaArea = { title: string; careful?: boolean; items: BetaTest[] };
 
-export const betaRevision = "2026.11.30-10aed2b566db";
+export const betaRevision = "2026.12.31-f7b7db462142";
 
 export const betaAreas: BetaArea[] = [
+  {
+    title: "Death's Domain and Gravestones",
+    careful: true,
+    items: [
+      {
+        text: "Dying to a monster plays the death animation, leaves your lost items in a gravestone only you can open, and takes you to **Death's Domain**.",
+      },
+      {
+        text: "Take everything back from the gravestone within 5 minutes: every item and amount is right, and nothing is duplicated.",
+        careful: true,
+      },
+      {
+        text: "Leave a gravestone for more than 5 minutes: its items move to **Death**, who gives them back once. It is free under 100,000 coins in store value, otherwise 5%, taken from your bank, and half that for Ironmen.",
+        careful: true,
+      },
+      {
+        text: "With a full inventory, the rest of your items can go to your bank or stay with Death.",
+        careful: true,
+      },
+      {
+        text: "Death keeps your last two deaths. A third one drops the oldest.",
+        careful: true,
+      },
+      {
+        text: "The portal takes you to Lumbridge, Draynor Village, Varrock or Falador, and the entrance near Edgeville brings you back to Death.",
+      },
+      {
+        text: "In the Wilderness, a death to a monster leaves a grave that opens to everyone after 5 minutes. A death to a player drops the items as before.",
+        careful: true,
+      },
+      {
+        text: "The Lumbridge priest switches your death animation. **Return** is open to everyone, and the two death scrolls unlock the others.",
+      },
+    ],
+  },
+  {
+    title: "Clans",
+    careful: true,
+    items: [
+      {
+        text: "Found a clan for 50,000 coins, from the Clan tab or the recruitment board in Varrock East Square, after 2 hours of play.",
+      },
+      {
+        text: "Apply from the board, accept or refuse an application, invite a player, leave a clan, and join another one as a guest.",
+      },
+      {
+        text: "`//` reaches your clan and `///` the clan you visit. Players on your ignore list don't show in either.",
+      },
+      {
+        text: "Ranks: make one, give it an icon, change what it may do in **Clan Settings**, and check that a lower rank really can't do it.",
+      },
+      {
+        text: "Moderators keep their own crown in the clan lists and in clan chat.",
+      },
+      {
+        text: "Hop to another world and back: your clan and your guest clan are both still there.",
+      },
+      {
+        text: "**Clan Coffer** and **Clan Vault:** put coins and items in, take them out, and check that the amounts are right with two members using it at once. Tab ranks and daily limits hold, and Ironmen can use neither.",
+        careful: true,
+      },
+      {
+        text: "Party chest: pull the lever with several players in the hall. Everything put in drops once, and what is left goes back in the chest when the last visitor leaves.",
+        careful: true,
+      },
+      {
+        text: "Clan Cloak and Clan Vexillum show your clan's colours and both emblems, standing, walking and fighting.",
+      },
+      {
+        text: "Clan events, the message of the day, perks and News lines show at the right time.",
+      },
+    ],
+  },
+  {
+    title: "The Clan Citadel",
+    careful: true,
+    items: [
+      {
+        text: "The **Clan hall portal** takes you to your own clan's Citadel, and never to another clan's.",
+      },
+      {
+        text: "Everyone in the same Citadel hears the piano. Players in another clan's Citadel don't.",
+      },
+      {
+        text: "Combat ring: fight a clanmate of any level. Nobody loses items, and it gives no combat experience.",
+        careful: true,
+      },
+      {
+        text: "Dying anywhere in the Citadel is safe: you keep everything and wake at its hub.",
+        careful: true,
+      },
+      {
+        text: "Work every plot (tree, quarry, kiln, forge, loom and barbecue): experience in its skill, the clan's stores go up, and it stops at your weekly limit.",
+      },
+      {
+        text: "Gather 900 in a week: the **Quartermaster** gives bonus experience once, in the skill you pick.",
+      },
+      {
+        text: "The **Artisan** and the Citadel tab: builders mark an upgrade and take it off again, and members without the right can't.",
+      },
+      {
+        text: "**View the Citadel** flies the camera around, and Esc brings you back.",
+      },
+      {
+        text: "Walk the valley, the Storehouse with its roof and waterwheel, and every open room: nothing floats or flickers, and you can't walk through walls or get stuck. Try it in classic and HD graphics.",
+      },
+    ],
+  },
+  {
+    title: "Trading",
+    careful: true,
+    items: [
+      {
+        text: "Trade with another player: offer 1, 5, 10, All and X, and up to 28 items. Both sides end up with exactly what the second window said.",
+        careful: true,
+      },
+      {
+        text: 'Take an item back after the other player accepted: a red **!** flashes, the window says "Trade modified", and nobody can accept for 3 seconds.',
+        careful: true,
+      },
+      {
+        text: "A trade that doesn't fit in an inventory is refused with the offers left open, and nothing falls on the ground.",
+        careful: true,
+      },
+      {
+        text: "Decline, walk away, log out or close the game during a trade: both players keep their own items.",
+        careful: true,
+      },
+      {
+        text: "Trade between a phone and a computer, and between Classic and an old school layout.",
+      },
+    ],
+  },
+  {
+    title: "Fighting and Potions",
+    items: [
+      {
+        text: "Walk away from a monster in the first rounds of a fight. A duel with **No retreat** still holds you in.",
+      },
+      {
+        text: "Switch between melee, ranged and magic during a fight, drink a potion, and cast High Level Alchemy or Bones to Bananas: the fight carries on.",
+      },
+      {
+        text: "A monster follows you until you are more than 12 tiles away or it is 12 tiles outside its own area, then goes back. It walks around others in its way.",
+      },
+      {
+        text: "Four doses: pour two potions of the same kind together in every combination. No dose is lost or gained.",
+        careful: true,
+      },
+      {
+        text: "**Super restore:** grow and identify snapdragon, mix the potion, and drink it. It restores prayer and every other stat except Hits.",
+      },
+      {
+        text: "Your old stat restoration potions are now **Restore potions** with the same number of doses.",
+        careful: true,
+      },
+    ],
+  },
+  {
+    title: "The Voting Store",
+    careful: true,
+    items: [
+      {
+        text: "The Voting Store, south of the Varrock East bank, takes the right number of Vote tokens for everything you buy.",
+        careful: true,
+      },
+      {
+        text: "The three cosmetics can't be traded and are limited to one each. Ironmen can't buy them.",
+      },
+      {
+        text: "Bank slots: 100 more spaces as soon as you buy them, and everything in your bank is still there.",
+        careful: true,
+      },
+      {
+        text: "Lamp of knowledge gives 10 experience for each level, times your XP rate, in the skill you pick.",
+      },
+      {
+        text: "XP boost: 1.25x for an hour of play. Two of them add up, the Events tab counts down, and the time left is still right after logging out.",
+        careful: true,
+      },
+      {
+        text: "Vote capes at 10, 50 and 100 votes, and a lost one is replaced for free.",
+      },
+    ],
+  },
+  {
+    title: "Mac's Capes, Campfires and Bones",
+    items: [
+      {
+        text: "**Mac** only sells the cape of a skill you have at 99, for 99,000 coins, trimmed once you have a second 99.",
+      },
+      {
+        text: "He refuses the Max and Completionist capes to anyone who hasn't earned them, and tells you why.",
+      },
+      {
+        text: "Turn a fire into a **Forester's Campfire** and keep it going with **Tend-to**: full Firemaking experience for each log.",
+      },
+      {
+        text: "**Rest** at a fire, and away from one from the Run orb. Turn the camera around your character, and ask another player if they see the same pose.",
+      },
+      {
+        text: "**Chaos Temple** altar in level 38 Wilderness: 3.5 times the burying experience, and about half of the bones are kept.",
+      },
+      {
+        text: "The **Elder Chaos druid** turns bone banknotes into bones for 50 coins each, with the right amounts.",
+        careful: true,
+      },
+    ],
+  },
+  {
+    title: "Chatbox and Windows",
+    items: [
+      {
+        text: "Resizable layouts: click the open chat tab to fold the chatbox, and any tab to open it again.",
+      },
+      {
+        text: "**Transparent chatbox**, **Click through transparent chatbox** and **Transparent side panel** work, and the text stays easy to read.",
+      },
+      {
+        text: "**Game filter:** Filtered hides routine lines, never a drop, a level or a warning.",
+      },
+      {
+        text: "Icons and crowns are centred in chat lines, private messages and the staff panel.",
+      },
+      {
+        text: "Chat shows every symbol: % / \\ ^ _ { } | < > ~ and @.",
+      },
+      {
+        text: "The welcome screen says whether your last login came from the same connection, and shows no IP address.",
+      },
+    ],
+  },
+  {
+    title: "Speed and Graphics",
+    items: [
+      {
+        text: "Without HD graphics, Varrock Square and the Citadel run smoothly on your computer, and look as they did before.",
+      },
+      {
+        text: "The same on a real phone. Tell us the model and the browser.",
+      },
+      {
+        text: "Nothing shows through walls, counters or stalls, and nothing flickers as you turn the camera, in classic and HD graphics.",
+      },
+      {
+        text: "Switch between classic and HD graphics, and leave the game in the background for a few minutes: it comes back at once.",
+      },
+      {
+        text: "The Karamja gates and cart to Shilo Village, the Fishing Guild's door and the Yanille agility dungeon all work again.",
+      },
+      {
+        text: "Launcher 0.5.0 with **Join the beta**: it downloads the game, starts World 3, and carries on after a download that was cut short.",
+      },
+    ],
+  },
   {
     title: "Logging in and New Characters",
     items: [
@@ -370,11 +625,11 @@ export const betaAreas: BetaArea[] = [
         text: "**Well of Goodwill:** accepts currency and item contributions; reaching 50M activates 60-minute 1.5x global experience boost; major contributions broadcast world-wide announcements.",
       },
       {
-        text: "**Voting system:** `::vote` command launches external ballot page with player account parameter; `::claim` awards 250,000 coins and one Vote token per verified vote (depositing directly into bank if inventory is full); rate limit enforced at one vote daily per account and IP address.",
+        text: "**Voting system:** `::vote` command launches external ballot page with player account parameter; `::claim` awards 250,000 coins and one Vote token per verified vote (depositing directly into bank if inventory is full); rate limit enforced at one vote daily per account and connection.",
         careful: true,
       },
       {
-        text: "**Community polls:** polling booths open voting interface; maximum one ballot per account (capped at three per IP address); eligibility requires minimum 5 hours of playtime and total level 100; vote tallies remain hidden until poll closure.",
+        text: "**Community polls:** polling booths open voting interface; maximum one ballot per account (capped at three per connection); eligibility requires minimum 5 hours of playtime and total level 100; vote tallies remain hidden until poll closure.",
         careful: true,
       },
       {

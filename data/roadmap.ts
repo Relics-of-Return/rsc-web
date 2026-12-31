@@ -416,7 +416,7 @@ export const roadmapItems: RoadmapItem[] = [
     summary:
       "Poll booths in bank cities open an in-game ballot for staff-authored polls, with a 70% pass threshold.",
     highlights: [
-      "One ballot per account (up to three per IP) for characters with 5 hours played and 100 total level",
+      "One ballot per account (up to three per connection) for characters with 5 hours played and 100 total level",
       "Hidden results until poll close, login reminders and Town Crier announcements",
     ],
   },
