@@ -4,6 +4,7 @@ import { LayoutGrid, Table2 } from 'lucide-react'
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 
+import { ClanBadgePill } from '@/components/clans/ClanBadgePill'
 import { CollectionLogCard } from '@/components/hiscores/CollectionLogCard'
 import { VotesCard } from '@/components/hiscores/VotesCard'
 import { RelicsProfileView } from '@/components/hiscores/relics-profile/RelicsProfileView'
@@ -22,6 +23,7 @@ import type {
   DiarySummary,
   GameMode,
   HiscoreMilestone,
+  PlayerClanBadge,
   PlayerCollectionLog,
   PlayerProfileDetail,
   PlayerRank,
@@ -53,6 +55,7 @@ interface PlayerHiscoreViewProps {
   collection: PlayerCollectionLog | null
   votes: number | null
   appearance: PlayerAppearance | null
+  clan?: PlayerClanBadge | null
   profile: PlayerProfileDetail | null
   catalog: CollectionLogCatalogCategory[]
   itemMeta: Record<number, ProfileItemMeta>
@@ -77,6 +80,7 @@ export function PlayerHiscoreView({
   collection,
   votes,
   appearance,
+  clan,
   profile,
   catalog,
   itemMeta,
@@ -167,6 +171,7 @@ export function PlayerHiscoreView({
           collection={collection}
           votes={votes}
           appearance={appearance}
+          clan={clan}
           profile={profile}
           catalog={catalog}
           itemMeta={itemMeta}
@@ -177,7 +182,7 @@ export function PlayerHiscoreView({
           <SectionTitle
             eyebrow="Player Lookup"
             title={
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex flex-wrap items-center gap-2">
                 <Crown rank={staffRank} className="w-[26px] h-[22px]" />
                 <IronBadge
                   accountMode={accountMode}
@@ -186,6 +191,7 @@ export function PlayerHiscoreView({
                 />
                 <GameModeBadges gameMode={gameMode} height={22} />
                 {formatUsername(username)}
+                <ClanBadgePill clan={clan} world={world} />
               </span>
             }
             align="left"

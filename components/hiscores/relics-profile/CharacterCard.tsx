@@ -3,6 +3,7 @@
 import { Info, Pause, Play, RotateCw, Shield } from 'lucide-react'
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 
+import { ClanBadgePill } from '@/components/clans/ClanBadgePill'
 import { Crown } from '@/components/players/Crown'
 import { GameModeBadges } from '@/components/players/GameModeBadges'
 import { IronBadge } from '@/components/players/IronBadge'
@@ -10,7 +11,7 @@ import { characterModeText } from '@/data/game-modes'
 import { helmFor } from '@/data/ironman'
 import { RSCAvatar, type PlayerAppearance } from '@/lib/avatar'
 import { COLLECTOR_RANKS } from '@/lib/constants'
-import type { DiarySummary, GameMode, PlayerCollectionLog } from '@/lib/types'
+import type { DiarySummary, GameMode, PlayerClanBadge, PlayerCollectionLog } from '@/lib/types'
 import { cn, formatNumber, formatUsername } from '@/lib/utils'
 
 import { formatDuration, formatFullDate, formatRelativeTime } from './helpers'
@@ -31,10 +32,12 @@ function getReducedMotionSnapshot() {
 
 interface CharacterCardProps {
   username: string
+  world?: number
   worldName: string
   staffRank: number
   accountMode: number
   gameMode: GameMode | null | undefined
+  clan?: PlayerClanBadge | null
   diaries: DiarySummary | null
   collection: PlayerCollectionLog | null
   votes: number | null
@@ -46,10 +49,12 @@ interface CharacterCardProps {
 
 export function CharacterCard({
   username,
+  world,
   worldName,
   staffRank,
   accountMode,
   gameMode,
+  clan,
   diaries,
   collection,
   votes,
@@ -202,6 +207,11 @@ export function CharacterCard({
             {formatUsername(username)}
           </h1>
         </div>
+        {clan ? (
+          <div className="mt-1 flex justify-center">
+            <ClanBadgePill clan={clan} world={world} compact />
+          </div>
+        ) : null}
 
         {(collection?.title || collectorRank) && (
           <p className="mt-1 text-xs font-medium tracking-wide text-[#ff981f] ror-text-shadow-sm">

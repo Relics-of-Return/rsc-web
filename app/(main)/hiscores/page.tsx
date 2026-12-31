@@ -317,6 +317,7 @@ export default async function HiscoresPage({
     let votes: PlayerRanksData["votes"] = null;
     let appearance: PlayerRanksData["appearance"] = null;
     let gameMode: PlayerRanksData["gameMode"];
+    let clan: PlayerRanksData["clan"] = null;
     let profileData: PlayerProfileData | null = null;
     let problem: RecordsProblem | null = null;
 
@@ -346,6 +347,7 @@ export default async function HiscoresPage({
       votes = data.votes ?? null;
       appearance = data.appearance ?? null;
       gameMode = data.gameMode;
+      clan = data.clan ?? null;
       profileData = detailReply;
       worlds = worldList;
     } catch (error) {
@@ -458,6 +460,7 @@ export default async function HiscoresPage({
           collection={collection}
           votes={votes}
           appearance={appearance}
+          clan={clan}
           profile={profile}
           catalog={catalog}
           itemMeta={itemMeta}

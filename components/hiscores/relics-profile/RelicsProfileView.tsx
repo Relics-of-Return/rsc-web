@@ -12,6 +12,7 @@ import type {
   DiarySummary,
   GameMode,
   HiscoreMilestone,
+  PlayerClanBadge,
   PlayerCollectionLog,
   PlayerProfileDetail,
   PlayerRank,
@@ -41,6 +42,7 @@ export interface RelicsProfileViewProps {
   collection: PlayerCollectionLog | null
   votes: number | null
   appearance: PlayerAppearance | null
+  clan?: PlayerClanBadge | null
   profile: PlayerProfileDetail | null
   catalog: CollectionLogCatalogCategory[]
   itemMeta: Record<number, ProfileItemMeta>
@@ -62,6 +64,7 @@ export function RelicsProfileView({
   collection,
   votes,
   appearance,
+  clan,
   profile,
   catalog,
   itemMeta,
@@ -139,10 +142,12 @@ export function RelicsProfileView({
         <div className="flex w-full flex-col items-center gap-6 sm:flex-row sm:flex-wrap sm:justify-center lg:w-auto lg:flex-col lg:flex-nowrap lg:gap-5">
           <CharacterCard
             username={username}
+            world={world}
             worldName={worldName}
             staffRank={staffRank}
             accountMode={accountMode}
             gameMode={gameMode}
+            clan={clan}
             diaries={diaries}
             collection={collection}
             votes={votes}
