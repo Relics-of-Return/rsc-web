@@ -1,10 +1,9 @@
 'use client'
 
-import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { ReportDetail } from '@/components/admin/ReportDetail'
-import { PlayerName } from '@/components/players/PlayerName'
+import { StaffPlayer } from '@/components/admin/StaffPlayer'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -234,12 +233,12 @@ export function AbuseReports() {
                     </span>
                   </td>
                   <td className="px-5 py-3">
-                    <Link
-                      href={`/hiscores?username=${encodeURIComponent(report.accused)}`}
-                      className="text-gold-400 hover:text-gold-500 transition-colors"
-                    >
-                      {formatUsername(report.accused)}
-                    </Link>
+                    <StaffPlayer username={report.accused} world={report.world} />
+                    {report.world > 0 && (
+                      <span className="ml-2 whitespace-nowrap text-xs text-text-secondary">
+                        World {report.world}
+                      </span>
+                    )}
                     {report.muted && (
                       <span
                         className="ml-2 rounded bg-rune-red/20 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-ember"
@@ -276,9 +275,10 @@ export function AbuseReports() {
                     {offenceName(report.offence)}
                   </td>
                   <td className="hidden px-5 py-3 text-text-secondary md:table-cell">
-                    <PlayerName
+                    <StaffPlayer
                       username={report.reporter}
                       rank={report.reporter_rank}
+                      world={report.world}
                     />
                   </td>
                   <td className="hidden px-5 py-3 sm:table-cell">

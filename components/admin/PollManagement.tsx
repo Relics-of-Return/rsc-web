@@ -251,7 +251,7 @@ function PollEditor({ poll, onClose }: { poll: Poll | null; onClose: (saved: boo
           />
         </label>
         <label>
-          <span className={label}>Ballots per IP</span>
+          <span className={label}>Ballots per connection</span>
           <input
             type="number"
             min={1}

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import { PlayerName } from '@/components/players/PlayerName'
+import { StaffPlayer } from '@/components/admin/StaffPlayer'
 import { Button } from '@/components/ui/Button'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { offenceName } from '@/data/offences'
@@ -309,6 +309,7 @@ function PlayerCard({
   facts,
   snapshot,
   distance,
+  world,
 }: {
   role: 'Reported player' | 'Reporter'
   username: string
@@ -316,6 +317,8 @@ function PlayerCard({
   /** null when the player was offline and the server couldn't look at them. */
   snapshot: SnapshotPlayer | null
   distance?: number | null
+  /** The world the report was filed on. */
+  world: number
 }) {
   const rank = facts?.rank ?? snapshot?.rank ?? 0
   const muted = facts ? formatUntil(facts.mutedUntil) : null
@@ -326,7 +329,7 @@ function PlayerCard({
       <p className="text-xs uppercase tracking-wide text-text-muted">{role}</p>
 
       <p className="mt-1 text-lg text-gold-400">
-        <PlayerName username={username} rank={rank} />
+        <StaffPlayer username={username} rank={rank} world={world} />
       </p>
       {isStaff(rank) && <p className="text-xs text-text-secondary">{staffRankName(rank)}</p>}
 
@@ -374,7 +377,7 @@ function PlayerCard({
           <div className="mt-1 flex flex-wrap gap-1.5">
             {facts.alts.map((alt) => (
               <span key={alt} className="rounded bg-stone-700/70 px-1.5 py-0.5 text-xs text-text-primary">
-                {formatUsername(alt)}
+                <StaffPlayer username={alt} world={world} />
               </span>
             ))}
           </div>
@@ -475,12 +478,14 @@ function CaseFile({ detail }: { detail: AbuseReportDetail }) {
           facts={accused}
           snapshot={accusedSnapshot}
           distance={accusedSnapshot ? accusedSnapshot.distance : undefined}
+          world={report.world}
         />
         <PlayerCard
           role="Reporter"
           username={report.reporter}
           facts={reporter}
           snapshot={context ? context.reporter : null}
+          world={report.world}
         />
       </div>
 
@@ -509,7 +514,7 @@ function CaseFile({ detail }: { detail: AbuseReportDetail }) {
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   {witnesses.map((name) => (
                     <span key={name} className="rounded bg-stone-700/70 px-1.5 py-0.5 text-xs text-text-primary">
-                      {formatUsername(name)}
+                      <StaffPlayer username={name} world={report.world} />
                     </span>
                   ))}
                 </div>
@@ -523,7 +528,7 @@ function CaseFile({ detail }: { detail: AbuseReportDetail }) {
 
             {accusedSnapshot && accusedSnapshot.sameNetwork.length > 0 && (
               <p className="text-xs text-text-secondary">
-                Logged in from the same address as the reported player right now:{' '}
+                Logged in from the same connection as the reported player right now:{' '}
                 <span className="text-text-primary">{accusedSnapshot.sameNetwork.map(formatUsername).join(', ')}</span>
               </p>
             )}

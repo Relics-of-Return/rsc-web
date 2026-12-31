@@ -24,6 +24,7 @@ export function formatUnixDate(unixSeconds: number | undefined | null): string {
 /** Formats a unix timestamp (seconds) as a date and time, or a dash when unset. */
 export function formatUnixDateTime(
   unixSeconds: number | undefined | null,
+  timeZone?: string,
 ): string {
   if (!unixSeconds) return "—";
   return new Date(unixSeconds * 1000).toLocaleString("en-US", {
@@ -32,6 +33,7 @@ export function formatUnixDateTime(
     year: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    timeZone,
   });
 }
 

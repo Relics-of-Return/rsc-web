@@ -1,12 +1,21 @@
 type Command = [usage: string, description: string]
 
-const MODERATOR_COMMANDS: Command[] = [
-  ['::stafflist', 'open the staff panel listing everyone on this world'],
-  ['::mute <player> [minutes]', 'mute a player; without minutes until unmuted, at most 7 days. Not someone above you'],
-  ['::unmute <player>', 'lift a mute'],
-  ['::kick <player>', 'log a player out. Not someone above you'],
+export const MODERATOR_COMMANDS: Command[] = [
+  ['::staff | ::mod', 'open the staff panel listing everyone on this world; ::mod is always the moderator one'],
+  ['::sc <message>', 'talk to the staff on every world'],
+  ['::warn <player> <reason>', 'an official warning in a box on their screen. Not someone above you'],
   [
-    '::blackhole <player> [minutes]',
+    '::mute <player> [minutes | perm] [reason]',
+    'mute a player; without minutes until unmuted, at most 7 days. Not someone above you',
+  ],
+  ['::unmute <player>', 'lift a mute'],
+  ['::kick <player> [reason]', 'log a player out; they read the reason at their next login. Not someone above you'],
+  ['::watch <player>', 'go to a player unseen and follow them, only looking. Not someone above you'],
+  ['::unwatch', 'stop watching and go back to where you were'],
+  ['::chatlog <player>', 'public chat a player said or heard in the last 5 minutes. Not someone above you'],
+  ['::history <player>', 'past sanctions and reports of a player, online or not'],
+  [
+    '::blackhole <player> [minutes | perm] [reason]',
     'send a player to the Black Hole and take its disks; without minutes until released. Staff only by an administrator',
   ],
   ['::release <player>', 'bring a player out of the Black Hole to Lumbridge'],
@@ -25,6 +34,11 @@ const MODERATOR_COMMANDS: Command[] = [
 
 const ADMINISTRATOR_COMMANDS: Command[] = [
   ['::rank <player> <0-3>', 'set a rank: 0 Player, 1 Player moderator, 2 Forum moderator, 3 Administrator'],
+  [
+    '::ban <player> [days | perm] [reason]',
+    'ban an account on this world, online or not; without days for good. Not an administrator',
+  ],
+  ['::unban <player>', 'lift a ban'],
   ['::accountmode <player> <0|1>', 'change an account mode'],
   ['::doublexp <hours> [all] | off', 'start or stop double experience'],
   ['::resetskill <player> <skill>', 'reset one skill of a player online'],
@@ -91,7 +105,7 @@ export function Information() {
   )
 }
 
-function CommandTable({ title, note, commands }: { title: string; note: string; commands: Command[] }) {
+export function CommandTable({ title, note, commands }: { title: string; note: string; commands: Command[] }) {
   return (
     <section className="rounded-lg border border-stone-700 bg-stone-800/60">
       <header className="border-b border-stone-700 px-5 py-4">
@@ -113,7 +127,7 @@ function CommandTable({ title, note, commands }: { title: string; note: string; 
           <tbody>
             {commands.map(([usage, description]) => (
               <tr key={usage} className="border-b border-stone-700/60 last:border-0">
-                <td className="whitespace-nowrap px-5 py-2 align-top font-mono text-xs text-gold-400">{usage}</td>
+                <td className="px-5 py-2 align-top font-mono text-xs text-gold-400 sm:whitespace-nowrap">{usage}</td>
                 <td className="px-5 py-2 text-text-secondary">{description}</td>
               </tr>
             ))}

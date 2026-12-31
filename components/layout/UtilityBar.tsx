@@ -39,12 +39,20 @@ export function UtilityBar() {
             {!authLoading && (
               <>
                 {isStaff(rank) && (
-                  <Link
-                    href="/admin"
-                    className="text-gold-500 hover:text-gold-400 transition-colors uppercase tracking-wide"
-                  >
-                    Admin
-                  </Link>
+                  <>
+                    <Link
+                      href="/moderator"
+                      className="hidden text-gold-500 hover:text-gold-400 transition-colors uppercase tracking-wide sm:inline"
+                    >
+                      Moderator
+                    </Link>
+                    <Link
+                      href="/admin"
+                      className="text-gold-500 hover:text-gold-400 transition-colors uppercase tracking-wide"
+                    >
+                      Admin
+                    </Link>
+                  </>
                 )}
                 {user ? (
                   <Link

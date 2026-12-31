@@ -20,7 +20,9 @@ import type {
   SessionData,
   SiteConfig,
   SiteSettings,
+  PlayerTradesData,
   StaffLogsData,
+  StaffPlayerData,
   WorldsData,
 } from '@/lib/types'
 
@@ -336,6 +338,7 @@ export interface StaffLogFilters {
 
 export async function getStaffLogs(
   filters: StaffLogFilters = {},
+  path = '/api/admin/logs',
 ): Promise<StaffLogsData> {
   const params = new URLSearchParams()
 
@@ -345,7 +348,42 @@ export async function getStaffLogs(
   }
 
   const query = params.toString()
-  return apiJSON<StaffLogsData>(`/api/admin/logs${query ? `?${query}` : ''}`)
+  return apiJSON<StaffLogsData>(`${path}${query ? `?${query}` : ''}`)
+}
+
+/** Filters for a world's trade log. Every one but the world is optional. */
+export interface TradeSearch {
+  world: number
+  /** Someone on either side of the trade. */
+  player?: string
+  /** The other player, together with `player`. */
+  partner?: string
+  /** Part of an item's name. */
+  item?: string
+  show?: string
+  /** Unix timestamps (seconds), inclusive. */
+  from?: number
+  to?: number
+  page?: number
+}
+
+export function getPlayerTrades(search: TradeSearch): Promise<PlayerTradesData> {
+  const params = new URLSearchParams()
+
+  for (const [key, value] of Object.entries(search)) {
+    if (value) params.set(key, String(value))
+  }
+
+  return apiJSON<PlayerTradesData>(`/api/admin/trades?${params}`)
+}
+
+export function getStaffPlayer(username: string, world: number): Promise<StaffPlayerData> {
+  return apiJSON<StaffPlayerData>(`/api/admin/player?${new URLSearchParams({ username, world: String(world) })}`)
+}
+
+/** The log of what moderators did, which every staff rank may read. */
+export function getModeratorActivity(filters?: StaffLogFilters): Promise<StaffLogsData> {
+  return getStaffLogs(filters, '/api/admin/activity')
 }
 
 /** The logged-in player's account page: their account and character on every world. */

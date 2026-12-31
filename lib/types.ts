@@ -229,6 +229,17 @@ export interface PlayerCollectionLog {
   title?: string | null
 }
 
+/** Player's current clan membership and icon summary, from `/api/hiscores/player`. */
+export interface PlayerClanBadge {
+  id: number
+  name: string
+  rank: number
+  rankTitle: string
+  iconId: number
+  iconSlug: string
+  motifColour: number
+}
+
 /** Player lookup as returned by rsc-www's `/api/hiscores/player`. */
 export interface PlayerRanksData {
   /** null when the player could not be found. */
@@ -250,6 +261,8 @@ export interface PlayerRanksData {
   votes?: number | null
   /** The character sprites, colours and equipment to draw the avatar with. */
   appearance?: PlayerAppearance | null
+  /** Clan badge summary when the character belongs to a clan. */
+  clan?: PlayerClanBadge | null
 }
 
 /** News article as returned in list responses (contains a summary). */
@@ -480,6 +493,83 @@ export interface StaffLogsData {
    * own copy of the list.
    */
   commands?: { id: string; name: string }[]
+}
+
+/** What one player gave the other, in a trade or as a stake lost in a duel. */
+export interface PlayerTradeSide {
+  username: string
+  gave: TradeItem[]
+  /** What shops value it at. */
+  value: number
+  /** Their connection's code: null when kept from the reader, '' when unknown or older than 90 days. */
+  connection: string | null
+}
+
+/** One entry of a world's trade log, from rsc-www's `/api/admin/trades`. */
+export interface PlayerTrade {
+  id: number
+  /** Unix timestamp (seconds). */
+  date: number
+  kind: 'trade' | 'duel'
+  /** Game coordinates; `y` carries the plane, as rsc-server reports it. */
+  x: number
+  y: number
+  sides: [PlayerTradeSide, PlayerTradeSide]
+  /** Both players were on the same connection. */
+  sameNetwork: boolean
+  /** One side gave far less than it got. */
+  oneSided: boolean
+}
+
+/** An install of the game client that a player has logged in from. */
+export interface StaffDevice {
+  id: string
+  first: number
+  last: number
+  /** The other accounts that logged in from it. */
+  others: string[]
+}
+
+/** A report's account facts, with what tells who is behind it (null when kept from the reader). */
+export interface StaffPlayerFacts extends ReportPlayerFacts {
+  loginConnection: string | null
+  creationConnection: string | null
+  devices: StaffDevice[] | null
+}
+
+/** Something staff did to a player. */
+export interface PlayerSanction {
+  date: number
+  world: number
+  staff: string
+  command: string
+  args: string
+}
+
+/**
+ * A player's history, from rsc-www's `/api/admin/player`. A part is null when
+ * the world's data server did not answer for it.
+ */
+export interface StaffPlayerData {
+  worlds: { id: number; name: string }[]
+  account: { player: StaffPlayerFacts | null } | null
+  history: {
+    actions: PlayerSanction[]
+    reports: { date: number; world: number; offence: string; muted: boolean; handled: boolean }[]
+    reportCount: number
+  } | null
+  trades: PlayerTrade[] | null
+  /** Whether there are older trades than these. */
+  more: boolean
+}
+
+export interface PlayerTradesData {
+  /** null when the world's data server does not answer. */
+  trades: PlayerTrade[] | null
+  /** Whether an older page follows. */
+  more: boolean
+  /** The worlds this staff member may look at. */
+  worlds: { id: number; name: string }[]
 }
 
 /** One thing a player said, heard or did, as recorded by the game server. */

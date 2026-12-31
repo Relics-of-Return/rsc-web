@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useState } from 'react'
 
 import { AbuseReports } from '@/components/admin/AbuseReports'
@@ -12,67 +11,27 @@ import { Information } from '@/components/admin/Information'
 import { NewsManagement } from '@/components/admin/NewsManagement'
 import { PollManagement } from '@/components/admin/PollManagement'
 import { SiteSettings } from '@/components/admin/SiteSettings'
-import { Button } from '@/components/ui/Button'
+import { StaffOnly } from '@/components/admin/StaffOnly'
+import { tabClass } from '@/components/admin/StaffTabs'
+import { TradeLog } from '@/components/admin/TradeLog'
 import { Container } from '@/components/ui/Container'
 import { SectionTitle } from '@/components/ui/SectionTitle'
-import { isAdministrator, isStaff } from '@/data/ranks'
+import { isAdministrator } from '@/data/ranks'
 import { useAuth } from '@/hooks/useAuth'
-import { formatUsername } from '@/lib/utils'
 
 export default function AdminPage() {
-  const { user, rank, loading } = useAuth()
+  return (
+    <StaffOnly>
+      <StaffTools />
+    </StaffOnly>
+  )
+}
+
+function StaffTools() {
+  const { rank } = useAuth()
   const [activeTab, setActiveTab] = useState<
-    'reports' | 'beta' | 'events' | 'info' | 'logs' | 'news' | 'polls' | 'guides' | 'settings'
+    'reports' | 'trades' | 'beta' | 'events' | 'info' | 'logs' | 'news' | 'polls' | 'guides' | 'settings'
   >('reports')
-
-  if (loading) {
-    return (
-      <Container className="py-16">
-        <p className="text-center text-sm text-text-secondary">Loading…</p>
-      </Container>
-    )
-  }
-
-  if (!user) {
-    return (
-      <Container className="py-16">
-        <div className="mx-auto max-w-lg rounded-lg border border-stone-700 bg-stone-800/60 p-8 text-center">
-          <h1 className="font-adventure text-2xl uppercase tracking-wide text-gold-500">
-            Staff Only
-          </h1>
-          <p className="mt-4 text-sm text-text-secondary">
-            Log in with a staff account to reach the administrative section.
-          </p>
-          <div className="mt-6 flex justify-center">
-            <Button asChild>
-              <Link href="/login">Log In</Link>
-            </Button>
-          </div>
-        </div>
-      </Container>
-    )
-  }
-
-  if (!isStaff(rank)) {
-    return (
-      <Container className="py-16">
-        <div className="mx-auto max-w-lg rounded-lg border border-stone-700 bg-stone-800/60 p-8 text-center">
-          <h1 className="font-adventure text-2xl uppercase tracking-wide text-gold-500">
-            Staff Only
-          </h1>
-          <p className="mt-4 text-sm text-text-secondary">
-            The account <span className="text-gold-400">{formatUsername(user)}</span> does not
-            hold a staff rank, so there is nothing here for you.
-          </p>
-          <div className="mt-6 flex justify-center">
-            <Button asChild variant="outline">
-              <Link href="/">Back to the site</Link>
-            </Button>
-          </div>
-        </div>
-      </Container>
-    )
-  }
 
   return (
     <Container className="py-16">
@@ -90,6 +49,16 @@ export default function AdminPage() {
               className={tabClass(activeTab === 'reports')}
             >
               Abuse Reports
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'trades'}
+              aria-controls="admin-panel-trades"
+              onClick={() => setActiveTab('trades')}
+              className={tabClass(activeTab === 'trades')}
+            >
+              Trades
             </button>
             <button
               type="button"
@@ -184,6 +153,11 @@ export default function AdminPage() {
               <AbuseReports />
             </div>
           )}
+          {activeTab === 'trades' && (
+            <div id="admin-panel-trades" role="tabpanel" aria-label="Trades">
+              <TradeLog />
+            </div>
+          )}
           {activeTab === 'beta' && (
             <div id="admin-panel-beta" role="tabpanel" aria-label="Beta Testers">
               <BetaTesters />
@@ -228,10 +202,4 @@ export default function AdminPage() {
       </div>
     </Container>
   )
-}
-
-function tabClass(selected: boolean): string {
-  return selected
-    ? 'border-b-2 border-gold-500 px-4 py-3 text-sm font-medium uppercase tracking-wide text-gold-400'
-    : 'border-b-2 border-transparent px-4 py-3 text-sm font-medium uppercase tracking-wide text-text-secondary transition-colors hover:border-stone-500 hover:text-gold-400'
 }

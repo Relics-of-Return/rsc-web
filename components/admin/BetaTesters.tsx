@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 
 import { ApiError, getBetaTesters, setBetaTesterAccepted } from '@/lib/api'
 import type { BetaTestersData } from '@/lib/types'
+import { StaffPlayer } from '@/components/admin/StaffPlayer'
 import { formatUsername } from '@/lib/utils'
 
 const REPORT_URL = 'https://discord.com/channels/1551412750821888050/1564737814858301561'
@@ -108,7 +109,7 @@ export function BetaTesters() {
                 {accepted.map((entry) => (
                   <li key={entry.username} className="flex flex-wrap items-center gap-x-2 text-text-secondary">
                     <span className="text-emerald-300">●</span>
-                    <span className="text-text-primary">{formatUsername(entry.username)}</span>
+                    <StaffPlayer username={entry.username} />
                     <span>
                       · accepted by {formatUsername(entry.by)} on {new Date(entry.at).toLocaleString()}
                     </span>
@@ -143,7 +144,7 @@ export function BetaTesters() {
                     <span className={link.tester ? 'text-emerald-300' : 'text-text-muted'}>
                       {link.tester ? '●' : '○'}
                     </span>
-                    <span className="text-text-primary">{formatUsername(link.username)}</span>
+                    <StaffPlayer username={link.username} />
                     <span>· {link.discordName || link.discordId}</span>
                     <span>
                       · {link.tester ? 'Beta Tester' : link.inServer ? 'no role' : 'not in the Discord server'}

@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
           '/api/',
           '/account',
           '/admin',
+          '/moderator',
         ],
         other: {
           'Content-Signal': 'search=yes, ai-input=yes, ai-train=no, use=reference',

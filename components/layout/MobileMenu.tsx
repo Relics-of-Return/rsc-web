@@ -136,13 +136,22 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   {formatUsername(user)}
                 </Link>
                 {isStaff(rank) && (
-                  <Link
-                    href="/admin"
-                    onClick={onClose}
-                    className="text-sm uppercase tracking-wide text-gold-500 hover:text-gold-400 transition-colors"
-                  >
-                    Admin
-                  </Link>
+                  <>
+                    <Link
+                      href="/moderator"
+                      onClick={onClose}
+                      className="text-sm uppercase tracking-wide text-gold-500 hover:text-gold-400 transition-colors"
+                    >
+                      Moderator
+                    </Link>
+                    <Link
+                      href="/admin"
+                      onClick={onClose}
+                      className="text-sm uppercase tracking-wide text-gold-500 hover:text-gold-400 transition-colors"
+                    >
+                      Admin
+                    </Link>
+                  </>
                 )}
                 <button
                   type="button"

@@ -3,14 +3,17 @@
 import Link from 'next/link'
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 
-import { PlayerName } from '@/components/players/PlayerName'
+import { StaffPlayer } from '@/components/admin/StaffPlayer'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { ApiError, getStaffLogs, type StaffLogFilters } from '@/lib/api'
+import { ApiError, getModeratorActivity, getStaffLogs, type StaffLogFilters } from '@/lib/api'
 import type { StaffLogEntry } from '@/lib/types'
 import { staffRankName } from '@/data/ranks'
 import { cn, formatUnixDateTime, formatUsername } from '@/lib/utils'
+
+/** How often the moderators' latest actions are asked for again, in milliseconds. */
+const POLL_INTERVAL = 30000
 
 /** The select styling matches {@link Input}, which is an `<input>` only. */
 const SELECT_CLASS =
@@ -85,13 +88,38 @@ function reportId(args: string): number | null {
   return match ? Number(match[1]) : null
 }
 
+/** A sentence's length and reason, or whatever else the command was given. */
+export function argsText(args: string): string {
+  const reason = /(?:^|\s)reason=(.*)$/.exec(args)?.[1] ?? ''
+  const rest = args.replace(/(?:^|\s)reason=.*$/, '')
+  const [, unit, count] = /^(minutes|days)=(\d+)/.exec(rest) ?? []
+
+  let length = rest.includes('=') ? '' : rest
+
+  if (unit === 'days') {
+    length = `${count} day${count === '1' ? '' : 's'}`
+  } else if (unit) {
+    const hours = Math.floor(Number(count) / 60)
+    const minutes = Number(count) % 60
+
+    length = [hours && `${hours}h`, minutes && `${minutes}m`].filter(Boolean).join(' ')
+  } else if (rest === 'permanent') {
+    length = 'until lifted'
+  }
+
+  return [length, reason].filter(Boolean).join(' · ')
+}
+
 /**
  * The staff command log: every moderation command used in game or on the
  * website, who used it, on whom, and whether it went through. Administrators
  * only — rsc-www enforces that on every request, so a player who forces this
  * open gets nothing back.
+ *
+ * With `moderators` it is the Activity tab of /moderator: what moderators did,
+ * for every staff rank, kept fresh and with lengths and reasons in the list.
  */
-export function CommandLog() {
+export function CommandLog({ moderators = false }: { moderators?: boolean }) {
   const [form, setForm] = useState<LogForm>(EMPTY_FORM)
   const [applied, setApplied] = useState<LogForm>(EMPTY_FORM)
   const [page, setPage] = useState(0)
@@ -109,7 +137,9 @@ export function CommandLog() {
       if (showSpinner) setLoading(true)
 
       try {
-        const data = await getStaffLogs(toFilters(applied, page))
+        const data = await (moderators ? getModeratorActivity : getStaffLogs)(
+          toFilters(applied, page),
+        )
 
         setLogs(data.logs ?? [])
         setPages(data.pages ?? 0)
@@ -121,19 +151,26 @@ export function CommandLog() {
       } catch (e) {
         setError(
           e instanceof ApiError && e.status === 403
-            ? 'Your account is no longer an administrator.'
+            ? `Your account is no longer ${moderators ? 'staff' : 'an administrator'}.`
             : 'Unable to reach the command log. The data server may be offline.',
         )
       } finally {
         setLoading(false)
       }
     },
-    [applied, page],
+    [applied, page, moderators],
   )
 
   useEffect(() => {
     load()
   }, [load])
+
+  useEffect(() => {
+    if (!moderators) return
+
+    const timer = setInterval(() => load(false), POLL_INTERVAL)
+    return () => clearInterval(timer)
+  }, [load, moderators])
 
   const onSearch = (event: React.FormEvent) => {
     event.preventDefault()
@@ -163,11 +200,12 @@ export function CommandLog() {
     <section className="rounded-lg border border-stone-700 bg-stone-800/60">
       <header className="border-b border-stone-700 px-5 py-4">
         <h2 className="font-adventure text-lg uppercase tracking-wide text-gold-400">
-          Command Log
+          {moderators ? 'Moderator Activity' : 'Command Log'}
         </h2>
         <p className="mt-1 text-xs text-text-secondary">
-          Every moderation command, in game and on this website, newest first.
-          An entry can never be edited or deleted.
+          {moderators
+            ? 'What moderators have done, in game and on this website, newest first. Administrators are not listed.'
+            : 'Every moderation command, in game and on this website, newest first. An entry can never be edited or deleted.'}
         </p>
       </header>
 
@@ -269,7 +307,7 @@ export function CommandLog() {
         <p className="px-5 py-10 text-center text-sm text-text-secondary">
           {hasFilters(applied)
             ? 'No commands match those filters.'
-            : 'No staff commands have been used yet.'}
+            : `No ${moderators ? 'moderator' : 'staff'} commands have been used yet.`}
         </p>
       ) : (
         <div className="overflow-x-auto">
@@ -299,6 +337,7 @@ export function CommandLog() {
             <tbody>
               {logs.map((entry) => {
                 const report = reportId(entry.args)
+                const about = entry.success ? argsText(entry.args) : entry.reason
 
                 return (
                   <Fragment key={entry.id}>
@@ -312,9 +351,10 @@ export function CommandLog() {
                         {formatUnixDateTime(entry.date)}
                       </td>
                       <td className="whitespace-nowrap px-5 py-3">
-                        <PlayerName
+                        <StaffPlayer
                           username={entry.staff}
                           rank={entry.staff_rank}
+                          world={entry.world}
                         />
                         <span className="ml-2 text-xs text-text-muted">
                           {entry.source === 'website'
@@ -324,15 +364,13 @@ export function CommandLog() {
                       </td>
                       <td className="px-5 py-3 text-text-primary">
                         {commandName(entry.command)}
+                        {moderators && about && (
+                          <span className="block text-xs text-text-secondary">{about}</span>
+                        )}
                       </td>
                       <td className="hidden px-5 py-3 sm:table-cell">
                         {entry.target ? (
-                          <Link
-                            href={`/hiscores?username=${encodeURIComponent(entry.target)}`}
-                            className="text-gold-400 transition-colors hover:text-gold-500"
-                          >
-                            {formatUsername(entry.target)}
-                          </Link>
+                          <StaffPlayer username={entry.target} world={entry.world} />
                         ) : report ? (
                           <span className="text-text-secondary">
                             Report #{report}
