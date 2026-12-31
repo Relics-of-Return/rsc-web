@@ -22,6 +22,7 @@ const PUBLIC_ROUTES: RouteConfig[] = [
   { path: '/countdown', changeFrequency: 'daily', priority: 0.6 },
   { path: '/login', changeFrequency: 'monthly', priority: 0.4 },
   { path: '/register', changeFrequency: 'monthly', priority: 0.4 },
+  { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

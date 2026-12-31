@@ -243,8 +243,15 @@ export function RegisterForm() {
       </p>
 
       <p className="text-center text-xs text-text-muted">
-        Note: the game server limits account creation to one account per IP
-        address every 5 minutes.
+        Note: the game server limits account creation to one account per
+        connection every 5 minutes.
+      </p>
+
+      <p className="text-center text-xs text-text-muted">
+        We store a code made from your IP address, and a device ID, to keep the game fair.{' '}
+        <Link href="/privacy" className="text-gold-400 hover:text-gold-500">
+          What we store, and why
+        </Link>
       </p>
     </form>
   )
